@@ -6,7 +6,7 @@ A completely free, AI-powered resume maker that runs in your browser. No account
 
 **10 original ATS-aware templates · DOCX/ODT import · PDF & DOCX export · AI enhancement & job-description tailoring · quality analysis · multiple resume versions**
 
-**Live:** https://resumuse-rajesh-vuppulas-projects.vercel.app · **Repo:** https://github.com/rajesh-v-github/resumuse
+**Live:** https://resumemuseai.vercel.app · **Repo:** https://github.com/rajesh-v-github/resumuse
 
 ---
 
