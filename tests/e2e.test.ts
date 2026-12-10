@@ -142,11 +142,17 @@ describe("Create from scratch → Studio → export", () => {
         .waitFor({ state: "visible", timeout: 30000 })
         .then(() => "unconfigured"),
       page
-        .getByText(/Apply|Accept|changes? from/i)
+        .getByText(/Apply \d+ selected change/)
         .waitFor({ state: "visible", timeout: 30000 })
         .then(() => "configured"),
     ]).catch(() => null);
     expect(aiOutcome).not.toBeNull();
+    if (aiOutcome === "configured") {
+      // Full accept flow: apply the proposal, then make sure the modal is gone.
+      const applyBtn = page.getByRole("button", { name: /Apply \d+ selected change/ });
+      await applyBtn.click();
+      await applyBtn.waitFor({ state: "hidden", timeout: 15000 });
+    }
 
     // Versions: create a second version
     await page.getByRole("button", { name: "Versions" }).click();
