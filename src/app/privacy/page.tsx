@@ -6,7 +6,7 @@ import { Logo } from "@/components/brand";
 export const metadata: Metadata = {
   title: "Privacy & Data",
   description:
-    "How Resumuse handles your resume data: local processing, no accounts, transparent AI disclosure.",
+    "How ResumeMuseAI handles your resume data: local processing, no accounts, transparent AI disclosure.",
 };
 
 export default function PrivacyPage() {
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           Privacy & data handling
         </h1>
         <p className="mt-3 text-slate-600">
-          Resumuse is built privacy-first. Resumes contain some of the most personal
+          ResumeMuseAI is built privacy-first. Resumes contain some of the most personal
           professional information you have — here is exactly what happens to it.
         </p>
 
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-semibold text-ink">1. No accounts, no tracking</h2>
             <p className="mt-2">
-              Resumuse has no registration, login, email capture or phone verification. There are
+              ResumeMuseAI has no registration, login, email capture or phone verification. There are
               no analytics or advertising trackers on this site. We do not build profiles of
               visitors.
             </p>
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-semibold text-ink">6. Deleting your data</h2>
             <p className="mt-2">
               Use the <strong>“Clear my data”</strong> button (footer of the homepage or the
-              editor toolbar) to permanently delete everything Resumuse has stored in this
+              editor toolbar) to permanently delete everything ResumeMuseAI has stored in this
               browser. Clearing your browser&apos;s site data achieves the same result.
             </p>
           </section>
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
           href="/"
           className="mt-8 inline-block text-sm font-medium text-brand-700 hover:underline"
         >
-          ← Back to Resumuse
+          ← Back to ResumeMuseAI
         </Link>
       </main>
       <LandingFooter />

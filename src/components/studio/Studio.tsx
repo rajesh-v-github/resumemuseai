@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The Resumuse Studio: side-by-side editing, live A4 preview with zoom &
+ * The ResumeMuseAI Studio: side-by-side editing, live A4 preview with zoom &
  * page navigation, template switching, AI panel with diff review,
  * analysis, version management and export.
  */

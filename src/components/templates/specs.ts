@@ -1,5 +1,5 @@
 /**
- * Resumuse template library —10 original designs built from common
+ * ResumeMuseAI template library —10 original designs built from common
  * professional resume conventions (not copied from any proprietary
  * template). Each spec drives: HTML preview, print/PDF output, DOCX export
  * and the gallery thumbnail, so preview == export by construction.

@@ -116,7 +116,7 @@ async function openAiCompatible(
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${cfg.key}`,
-      ...(cfg.provider === "openrouter" ? { "HTTP-Referer": "https://resumuse.app", "X-Title": "Resumuse" } : {}),
+      ...(cfg.provider === "openrouter" ? { "HTTP-Referer": "https://resumemuseai.vercel.app", "X-Title": "ResumeMuseAI" } : {}),
     },
     body: JSON.stringify(body),
   });
@@ -130,7 +130,7 @@ async function openAiCompatible(
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${cfg.key}`,
-        ...(cfg.provider === "openrouter" ? { "HTTP-Referer": "https://resumuse.app", "X-Title": "Resumuse" } : {}),
+        ...(cfg.provider === "openrouter" ? { "HTTP-Referer": "https://resumemuseai.vercel.app", "X-Title": "ResumeMuseAI" } : {}),
       },
       body: JSON.stringify(retryBody),
     });

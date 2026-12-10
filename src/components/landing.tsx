@@ -100,7 +100,7 @@ export function Hero() {
             <span className="text-brand-700">finds its muse.</span>
           </h1>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-slate-600">
-            Upload the resume you already have or build one from scratch. Resumuse structures it,
+            Upload the resume you already have or build one from scratch. ResumeMuseAI structures it,
             sharpens the wording with AI, and exports a polished, ATS-friendly PDF or DOCX —
             entirely in your browser.
           </p>
@@ -434,7 +434,7 @@ export function LandingFooter() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-slate-800 pt-6 text-[12.5px] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Resumuse. Crafted for job seekers everywhere.</p>
+          <p>© {new Date().getFullYear()} ResumeMuseAI. Crafted for job seekers everywhere.</p>
           <p className="flex items-center gap-1.5">
             <Wordmark size="text-[12.5px]" /> · Free forever, by design.
           </p>

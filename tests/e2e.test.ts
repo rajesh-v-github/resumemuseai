@@ -183,7 +183,7 @@ describe("Create from scratch → Studio → export", () => {
 
 describe("Upload workflow", () => {
   it("parses a DOCX, reviews extraction, and imports it", async () => {
-    const dir = mkdtempSync(path.join(tmpdir(), "resumuse-"));
+    const dir = mkdtempSync(path.join(tmpdir(), "resumemuseai-"));
     const fixture = path.join(dir, "jane-doe-resume.docx");
     const buf = await makeDocx([
       { text: "John Upload", heading: 1 },
@@ -228,7 +228,7 @@ describe("Upload workflow", () => {
   }, 120000);
 
   it("rejects unsupported files with a helpful message", async () => {
-    const dir = mkdtempSync(path.join(tmpdir(), "resumuse-"));
+    const dir = mkdtempSync(path.join(tmpdir(), "resumemuseai-"));
     const bad = path.join(dir, "resume.pdf");
     writeFileSync(bad, "%PDF-1.4 fake");
 

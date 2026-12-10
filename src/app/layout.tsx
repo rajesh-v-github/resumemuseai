@@ -10,10 +10,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://resumuse.app"),
+  metadataBase: new URL("https://resumemuseai.vercel.app"),
   title: {
-    default: "Resumuse — Free AI Resume Maker",
-    template: "%s · Resumuse",
+    default: "ResumeMuseAI — Free AI Resume Maker",
+    template: "%s · ResumeMuseAI",
   },
   description:
     "Create, enhance and download a professional, ATS-friendly resume in minutes. Upload an existing DOCX/ODT or start from scratch — no sign-up, privacy-first, PDF & DOCX export.",
@@ -26,11 +26,11 @@ export const metadata: Metadata = {
     "resume PDF DOCX",
   ],
   openGraph: {
-    title: "Resumuse — Free AI Resume Maker",
+    title: "ResumeMuseAI — Free AI Resume Maker",
     description:
       "Upload or build a resume, enhance it with AI, pick a professional template and download PDF/DOCX. No account required.",
-    url: "https://resumuse.app",
-    siteName: "Resumuse",
+    url: "https://resumemuseai.vercel.app",
+    siteName: "ResumeMuseAI",
     type: "website",
   },
   icons: { icon: "/icon.svg" },

@@ -16,7 +16,20 @@ import {
   uid,
 } from "./model";
 
-const STORAGE_KEY = "resumuse:session:v1";
+const STORAGE_KEY = "resumemuseai:session:v1";
+// One-time migration: copy any session saved under the pre-rebrand key so
+// existing users keep their resumes after the rename. Runs before persist
+// hydration (module top level, same module as the store creation below).
+if (typeof window !== "undefined") {
+  try {
+    const OLD_STORAGE_KEY = "resumuse:session:v1";
+    if (!localStorage.getItem(STORAGE_KEY) && localStorage.getItem(OLD_STORAGE_KEY)) {
+      localStorage.setItem(STORAGE_KEY, localStorage.getItem(OLD_STORAGE_KEY)!);
+    }
+  } catch {
+    /* storage unavailable (private mode) — persist handles its own errors */
+  }
+}
 const HISTORY_LIMIT = 60;
 const COALESCE_MS = 900;
 

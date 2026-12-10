@@ -1,5 +1,5 @@
 /**
- * Resumuse — normalized resume data model.
+ * ResumeMuseAI — normalized resume data model.
  *
  * Single source of truth for: manual creation, document upload extraction,
  * AI edits, live preview, all 10 templates, PDF export and DOCX export.

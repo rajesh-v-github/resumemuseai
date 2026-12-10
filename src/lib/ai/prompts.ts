@@ -1,5 +1,5 @@
 /**
- * Prompt construction for the Resumuse AI engine.
+ * Prompt construction for the ResumeMuseAI AI engine.
  *
  * PRIVACY: `slimForAi` strips contact details (name, email, phone, address)
  * before anything is sent to the AI provider — only professional content and
@@ -15,7 +15,7 @@ import { getOrderedSections } from "../model";
 
 void 0;
 
-export const SYSTEM_PROMPT = `You are the AI engine inside Resumuse, a professional resume editor.
+export const SYSTEM_PROMPT = `You are the AI engine inside ResumeMuseAI, a professional resume editor.
 
 ABSOLUTE RULES — never break these:
 1. NEVER invent or alter facts: no new employers, job titles, dates, degrees, certifications, metrics, numbers, skills, awards, links or achievements. You may only rephrase and reorganise information that already exists in the provided resume JSON.

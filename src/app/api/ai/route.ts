@@ -1,5 +1,5 @@
 /**
- * Resumuse AI endpoint. Runs server-side so API keys are never exposed to
+ * ResumeMuseAI AI endpoint. Runs server-side so API keys are never exposed to
  * the browser. Request bodies are validated, size-capped, and never logged.
  */
 

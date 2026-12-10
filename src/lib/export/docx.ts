@@ -655,9 +655,9 @@ export async function buildDocxBlob(doc: ResumeDoc, opts: DocxOptions = {}): Pro
   }
 
   const document = new Document({
-    creator: "Resumuse",
+    creator: "ResumeMuseAI",
     title: `${doc.basics.fullName || doc.name} — Resume`,
-    description: "Created with Resumuse (resumuse.app)",
+    description: "Created with ResumeMuseAI (resumemuseai.vercel.app)",
     styles: {
       default: {
         document: {

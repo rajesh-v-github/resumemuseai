@@ -140,7 +140,7 @@ function CreateFlow() {
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" aria-label="Resumuse home">
+          <Link href="/" aria-label="ResumeMuseAI home">
             <Logo size={28} />
           </Link>
           <div className="hidden items-center gap-1.5 text-[12.5px] font-medium text-slate-400 sm:flex">

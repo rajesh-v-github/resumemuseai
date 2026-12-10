@@ -1,4 +1,4 @@
-# Resumuse
+# ResumeMuseAI
 
 **Your resume, finds its muse.**
 
@@ -12,7 +12,7 @@ A completely free, AI-powered resume maker that runs in your browser. No account
 
 ## Table of contents
 
-- [Why Resumuse](#why-resumuse)
+- [Why ResumeMuseAI](#why-resumemuseai)
 - [Features](#features)
 - [Privacy & data handling](#privacy--data-handling)
 - [Tech stack](#tech-stack)
@@ -27,11 +27,11 @@ A completely free, AI-powered resume maker that runs in your browser. No account
 
 ---
 
-## Why Resumuse
+## Why ResumeMuseAI
 
-Most resume builders lock basic features behind accounts and subscriptions, upload your career history to their servers, and hand you a screenshot-quality PDF. Resumuse does the opposite:
+Most resume builders lock basic features behind accounts and subscriptions, upload your career history to their servers, and hand you a screenshot-quality PDF. ResumeMuseAI does the opposite:
 
-| | Resumuse | Typical builders |
+| | ResumeMuseAI | Typical builders |
 |---|---|---|
 | Price | **Free, all of it** | Freemium paywalls |
 | Account | **None** | Email required |
@@ -90,7 +90,7 @@ Every AI response is a list of **discrete, labeled changes** (`path`, before →
 
 - **No accounts, no emails, no phone numbers, no analytics, no trackers, no cookies.**
 - Uploads are parsed **in your browser**; file content is never sent to our servers.
-- Your resumes live in `localStorage` (`resumuse:session:v1`) on your device. **Clear my data** (landing page) and **Delete all** (studio) wipe it instantly.
+- Your resumes live in `localStorage` (`resumemuseai:session:v1`) on your device. **Clear my data** (landing page) and **Delete all** (studio) wipe it instantly.
 - **External AI processing is disclosed, opt-in, and minimal**: only when you press an AI button does your *professional content* (summary, experience, education, skills, projects, links — stripped of name/email/phone/address) get sent server-side to the configured AI provider over HTTPS. Nothing is stored by the app.
 - No server-side database exists. There is nothing to breach, sell, or subpoena from our side.
 

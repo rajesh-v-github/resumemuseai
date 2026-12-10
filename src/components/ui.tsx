@@ -1,6 +1,6 @@
 "use client";
 
-/** Resumuse UI kit — small, consistent primitives with a premium feel. */
+/** ResumeMuseAI UI kit — small, consistent primitives with a premium feel. */
 
 import {
   createContext,
