@@ -39,7 +39,7 @@ export function LandingNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" aria-label="Resumuse home" className="flex items-center gap-2.5">
+        <Link href="/" aria-label="ResumeMuseAI home" className="flex items-center gap-2.5">
           <Logo size={30} />
         </Link>
         <nav className="hidden items-center gap-6 text-[14px] font-medium text-slate-600 md:flex">
@@ -406,8 +406,9 @@ export function LandingFooter() {
           <div>
             <span className="flex items-center gap-2.5">
               <LogoMark size={28} />
-              <span className="text-lg font-bold tracking-tight text-white">
-                Resum<span className="text-brand-400">muse</span>
+              <span className="text-lg font-extrabold tracking-[-0.02em] text-white">
+                Resume<span className="text-brand-400">Muse</span>
+                <span className="text-brand-300">AI</span>
               </span>
             </span>
             <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed">

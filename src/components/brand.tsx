@@ -1,4 +1,4 @@
-/** Resumuse brand mark + wordmark. */
+/** ResumeMuseAI brand mark + wordmark. */
 
 import { cn } from "@/lib/utils";
 
@@ -34,8 +34,15 @@ export function LogoMark({ size = 32, className }: { size?: number; className?: 
 
 export function Wordmark({ className, size = "text-[19px]" }: { className?: string; size?: string }) {
   return (
-    <span className={cn("font-bold tracking-tight text-ink", size, className)}>
-      Resum<span className="text-brand-700">muse</span>
+    <span
+      className={cn(
+        "font-extrabold tracking-[-0.02em] text-ink",
+        size,
+        className,
+      )}
+    >
+      Resume<span className="text-brand-700">Muse</span>
+      <span className="text-brand-500">AI</span>
     </span>
   );
 }
