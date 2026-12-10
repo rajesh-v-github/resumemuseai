@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Resumuse brand tokens                                               */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+  --color-ink: #111827;
+  --color-mist: #f8fafc;
+  --color-line: #e5e7eb;
+  --color-spark: #f59e0b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ddd6fe;
+  color: #4c1d95;
+}
+
+/* ------------------------------------------------------------------ */
+/* Resume document primitives (shared by preview, print, showcase)      */
+/* ------------------------------------------------------------------ */
+
+.rb-page {
+  box-sizing: border-box;
+  color: #111827;
+  background: #ffffff;
+  width: 210mm;
+  min-height: 297mm;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  overflow-wrap: break-word;
+}
+
+.rb-page *,
+.rb-page *::before,
+.rb-page *::after {
+  box-sizing: border-box;
+}
+
+.rb-section {
+  margin-top: 5mm;
+  break-inside: auto;
+}
+
+.rb-section > h2 {
+  break-after: avoid;
+}
+
+.rb-entry {
+  margin-bottom: 3.6mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.rb-muted {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.rb-bullets {
+  margin: 1.5mm 0 0;
+  padding-left: 4.6mm;
+  list-style: disc outside;
+}
+
+.rb-bullets li {
+  margin-bottom: 1mm;
+  position: relative;
+}
+
+.rb-bullets li::marker {
+  font-size: 0.85em;
+}
+
+.rb-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.rb-link:hover {
+  border-bottom-color: currentColor;
+}
+
+.rb-tag {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.6mm 2.4mm;
+  margin: 0 1.4mm 1.4mm 0;
+  font-size: 0.92em;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+/* Inline editing affordances --------------------------------------- */
+
+.rb-editable {
+  border-radius: 3px;
+  outline: none;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rb-editable:hover {
+  background: rgba(109, 40, 217, 0.06);
+  box-shadow: 0 0 0 1px rgba(109, 40, 217, 0.28);
+}
+
+.rb-editable:focus {
+  background: rgba(109, 40, 217, 0.09);
+  box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.45);
+}
+
+.rb-editable:empty::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.rb-bullet-del {
+  position: absolute;
+  left: -3.4mm;
+  top: 0;
+  width: 4.4mm;
+  height: 4.4mm;
+  line-height: 1;
+  border: none;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.rb-bullets li:hover .rb-bullet-del {
+  opacity: 1;
+}
+
+.rb-bullet-add {
+  list-style: none;
+  margin-left: -4.6mm;
+}
+
+.rb-bullet-add-btn {
+  border: 1px dashed #c4b5fd;
+  background: transparent;
+  color: #6d28d9;
+  font-size: 10.5px;
+  padding: 0.5mm 2mm;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.rb-bullets:hover .rb-bullet-add-btn,
+.rb-bullet-add-btn:focus {
+  opacity: 1;
+}
+
+.field-flash {
+  animation: fieldFlash 1s ease;
+}
+
+@keyframes fieldFlash {
+  0%,
+  100% {
+    background: transparent;
+  }
+  25% {
+    background: #fef3c7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Print / PDF export                                                  */
+/* ------------------------------------------------------------------ */
+
+#print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    inset: auto !important;
+  }
+
+  #print-root .rb-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  .rb-editable:hover,
+  .rb-editable:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .rb-bullet-del,
+  .rb-bullet-add {
+    display: none !important;
+  }
+
+  .rb-link {
+    border-bottom: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Small utilities                                                     */
+/* ------------------------------------------------------------------ */
+
+.hide-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.hide-scroll::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+
+.hide-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: riseIn 0.5s ease both;
+}
