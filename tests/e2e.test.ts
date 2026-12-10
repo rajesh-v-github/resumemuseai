@@ -132,10 +132,21 @@ describe("Create from scratch → Studio → export", () => {
     await visible(page, page.getByText(/Resume health/));
     await visible(page, page.getByText(/guidance only/i));
 
-    // AI graceful degradation (no API key configured on this server)
+    // AI: either the server reports missing configuration, or a real
+    // proposal flow starts (works against local and live deployments).
     await page.getByRole("button", { name: "AI", exact: true }).click();
     await page.getByRole("button", { name: "Enhance", exact: true }).click();
-    await visible(page, page.getByText(/AI is not configured/));
+    const aiOutcome = await Promise.race([
+      page
+        .getByText(/AI is not configured/)
+        .waitFor({ state: "visible", timeout: 30000 })
+        .then(() => "unconfigured"),
+      page
+        .getByText(/Apply|Accept|changes? from/i)
+        .waitFor({ state: "visible", timeout: 30000 })
+        .then(() => "configured"),
+    ]).catch(() => null);
+    expect(aiOutcome).not.toBeNull();
 
     // Versions: create a second version
     await page.getByRole("button", { name: "Versions" }).click();
