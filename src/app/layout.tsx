@@ -33,6 +33,12 @@ export const metadata: Metadata = {
     siteName: "ResumeMuseAI",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "ResumeMuseAI — Smart CV Crafter. Zero Cost",
+    description:
+      "Upload or build a resume, enhance it with AI, pick a professional template and download PDF/DOCX. No account required.",
+  },
   icons: { icon: "/icon.svg" },
 };
 
