@@ -51,15 +51,27 @@ export function Logo({
   size = 30,
   className,
   markOnly = false,
+  caption,
 }: {
   size?: number;
   className?: string;
   markOnly?: boolean;
+  caption?: string;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <LogoMark size={size} />
-      {!markOnly && <Wordmark />}
+      {!markOnly &&
+        (caption ? (
+          <span className="flex flex-col items-start">
+            <Wordmark />
+            <span className="mt-0.5 text-[10px] font-medium leading-none tracking-wide text-slate-500">
+              {caption}
+            </span>
+          </span>
+        ) : (
+          <Wordmark />
+        ))}
     </span>
   );
 }

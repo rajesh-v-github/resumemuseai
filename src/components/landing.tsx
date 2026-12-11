@@ -40,7 +40,7 @@ export function LandingNav() {
     <header className="sticky top-0 z-40 border-b border-line/80 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label="ResumeMuseAI home" className="flex items-center gap-2.5">
-          <Logo size={30} />
+          <Logo size={30} caption="Smart CV Crafter. Zero Cost" />
         </Link>
         <nav className="hidden items-center gap-6 text-[14px] font-medium text-slate-600 md:flex">
           <a className="transition-colors hover:text-brand-800" href="#templates">Templates</a>
@@ -436,7 +436,7 @@ export function LandingFooter() {
         <div className="mt-10 flex flex-col gap-2 border-t border-slate-800 pt-6 text-[12.5px] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} ResumeMuseAI. Crafted for job seekers everywhere.</p>
           <p className="flex items-center gap-1.5">
-            <Wordmark size="text-[12.5px]" /> · Free forever, by design.
+            <Wordmark size="text-[12.5px]" className="text-slate-300" /> · Free forever, by design.
           </p>
         </div>
       </div>

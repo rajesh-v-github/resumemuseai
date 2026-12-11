@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://resumemuseai.vercel.app"),
   title: {
-    default: "ResumeMuseAI — Free AI Resume Maker",
+    default: "ResumeMuseAI — Smart CV Crafter. Zero Cost",
     template: "%s · ResumeMuseAI",
   },
   description:
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "resume PDF DOCX",
   ],
   openGraph: {
-    title: "ResumeMuseAI — Free AI Resume Maker",
+    title: "ResumeMuseAI — Smart CV Crafter. Zero Cost",
     description:
       "Upload or build a resume, enhance it with AI, pick a professional template and download PDF/DOCX. No account required.",
     url: "https://resumemuseai.vercel.app",

@@ -72,7 +72,11 @@ function CreateFlow() {
   const replaceDoc = useResumeStore((s) => s.replaceDoc);
   const mutate = useResumeStore((s) => s.mutate);
 
-  const [step, setStep] = useState<Step>("method");
+  const [step, setStep] = useState<Step>(() => {
+    if (mode === "upload") return "upload";
+    if (mode === "scratch" || templateParam) return "form";
+    return "method";
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
@@ -80,7 +84,7 @@ function CreateFlow() {
   const [activeSection, setActiveSection] = useState("basics");
   const initializedRef = useRef(false);
 
-  // Enter the form when a mode is requested (or a template was chosen).
+  // Initialize the document and template requested in the URL.
   useEffect(() => {
     if (initializedRef.current) return;
     initializedRef.current = true;
@@ -91,7 +95,6 @@ function CreateFlow() {
           if (d.id === id) d.template = templateParam;
         }, { history: false });
       }
-      setStep(mode === "upload" ? "upload" : "form");
     }
   }, [mode, templateParam, ensureDoc, mutate]);
 
@@ -151,7 +154,7 @@ function CreateFlow() {
       <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" aria-label="ResumeMuseAI home">
-            <Logo size={28} />
+            <Logo size={28} caption="Smart CV Crafter. Zero Cost" />
           </Link>
           <div className="hidden items-center gap-1.5 text-[12.5px] font-medium text-slate-400 sm:flex">
             <span className={cn(step === "method" && "text-brand-700")}>Method</span>

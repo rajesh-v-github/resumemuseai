@@ -7,9 +7,9 @@
   --color-brand-50: #f5f3ff;
   --color-brand-100: #ede9fe;
   --color-brand-200: #ddd6fe;
-  --color-brand-300: #c4b5fd;
+  --color-brand-300: #ed1a4b;
   --color-brand-400: #a78bfa;
-  --color-brand-500: #8b5cf6;
+  --color-brand-500: #ed1a4b;
   --color-brand-600: #7c3aed;
   --color-brand-700: #6d28d9;
   --color-brand-800: #5b21b6;
@@ -18,7 +18,9 @@
   --color-mist: #f8fafc;
   --color-line: #e5e7eb;
   --color-spark: #f59e0b;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
 }
 
 :root {
@@ -131,7 +133,9 @@ body {
 .rb-editable {
   border-radius: 3px;
   outline: none;
-  transition: background 0.12s ease, box-shadow 0.12s ease;
+  transition:
+    background 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
 .rb-editable:hover {
