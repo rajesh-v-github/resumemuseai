@@ -6,7 +6,7 @@ A completely free, AI-powered resume maker that runs in your browser. No account
 
 **10 original ATS-aware templates · DOCX/ODT import · PDF & DOCX export · AI enhancement & job-description tailoring · quality analysis · multiple resume versions**
 
-**Live:** https://resumemuseai.vercel.app · **Repo:** https://github.com/rajesh-v-github/resumuse
+**Live:** https://resumemuseai.vercel.app · **Repo:** https://github.com/rajesh-v-github/resumemuseai
 
 ---
 
@@ -120,8 +120,8 @@ Everything is open-source and free; the app itself has **zero required paid serv
 ## Getting started
 
 ```bash
-git clone https://github.com/rajesh-v-github/resumuse.git
-cd resumuse
+git clone https://github.com/rajesh-v-github/resumemuseai.git
+cd resumemuseai
 npm install
 npm run dev        # http://localhost:3000
 ```
@@ -232,7 +232,7 @@ tests/                    # Vitest unit tests + Playwright E2E
 
 ## Deployment (Vercel)
 
-1. This repository is on GitHub at `rajesh-v-github/resumuse` (push to redeploy; the connected Vercel project builds `main` automatically on demand).
+1. This repository is on GitHub at `rajesh-v-github/resumemuseai` (push to redeploy; the connected Vercel project builds `main` automatically on demand).
 2. In Vercel: **New Project → Import the repo → Framework preset: Next.js** (zero config).
 3. *(Optional, for AI)* add `AI_PROVIDER` / `AI_API_KEY` (+ optional `AI_MODEL`) under **Settings → Environment Variables**, then redeploy.
 4. Done — no databases, no build-time secrets, no special routes.
