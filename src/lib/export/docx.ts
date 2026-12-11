@@ -81,7 +81,7 @@ function para(ctx: Ctx, opts: IParagraphOptions): Paragraph {
   });
 }
 
-function sectionHeading(ctx: Ctx, label: string): Paragraph {
+function sectionHeading(ctx: Ctx, label: string, index?: number): Paragraph {
   const { spec } = ctx;
   const caps = label.toUpperCase();
   const common: IParagraphOptions = {
@@ -90,6 +90,22 @@ function sectionHeading(ctx: Ctx, label: string): Paragraph {
   };
 
   switch (spec.headingStyle) {
+    case "numbered":
+      return new Paragraph({
+        ...common,
+        border: { left: { style: BorderStyle.SINGLE, size: 28, color: hex(spec.accent), space: 6 } },
+        indent: { left: 120 },
+        children: [
+          new TextRun({
+            text: `${String(index ?? 1).padStart(2, "0")}   ${caps}`,
+            font: ctx.fonts.heading,
+            size: pxToHp(13),
+            bold: true,
+            color: hex(spec.text),
+            characterSpacing: 14,
+          }),
+        ],
+      });
     case "underline":
       return new Paragraph({
         ...common,
@@ -106,6 +122,7 @@ function sectionHeading(ctx: Ctx, label: string): Paragraph {
         ],
       });
     case "bar":
+    case "leftbar":
       return new Paragraph({
         ...common,
         border: { left: { style: BorderStyle.SINGLE, size: 28, color: hex(spec.accent), space: 6 } },
@@ -441,7 +458,7 @@ function headerChildren(ctx: Ctx, doc: ResumeDoc): Paragraph[] {
   const { spec } = ctx;
   const b = doc.basics;
   const out: Paragraph[] = [];
-  const banner = spec.headerVariant === "banner";
+  const banner = spec.headerVariant === "banner" || spec.headerVariant === "band";
   const fg = banner ? "FFFFFF" : hex(spec.text);
   const sub = banner ? "F3E8FF" : hex(spec.accent);
   const mutedColor = banner ? "EDE9FE" : hex(ctx.muted);
@@ -611,7 +628,7 @@ export async function buildDocxBlob(doc: ResumeDoc, opts: DocxOptions = {}): Pro
     const renderList = (list: typeof sections): Paragraph[] => {
       const paras: Paragraph[] = [];
       for (const s of list) {
-        paras.push(sectionHeading(ctx, s.label));
+        paras.push(sectionHeading(ctx, s.label, sections.indexOf(s) + 1));
         paras.push(
           ...sectionChildren(ctx, doc, s.key, s.custom?.id)
         );
@@ -649,7 +666,7 @@ export async function buildDocxBlob(doc: ResumeDoc, opts: DocxOptions = {}): Pro
     );
   } else {
     for (const s of sections) {
-      bodyChildren.push(sectionHeading(ctx, s.label));
+      bodyChildren.push(sectionHeading(ctx, s.label, sections.indexOf(s) + 1));
       bodyChildren.push(...sectionChildren(ctx, doc, s.key, s.custom?.id));
     }
   }

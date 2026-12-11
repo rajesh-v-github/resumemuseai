@@ -9,7 +9,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { Globe } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import { PlatformIcon } from "@/components/BrandIcons";
 import {
   getOrderedSections,
   sectionHasContent,
@@ -32,11 +32,9 @@ function dateRange(start: string, end: string, current: boolean): string {
 }
 
 function LinkIcon({ platform, size = 11 }: { platform: string; size?: number }) {
-  if (platform === "github") return <GithubIcon size={size} />;
-  if (platform === "linkedin") return <LinkedinIcon size={size} />;
   if (platform === "website" || platform === "portfolio" || platform === "blog")
     return <Globe size={size} aria-hidden />;
-  return null;
+  return <PlatformIcon platform={platform} size={size} />;
 }
 
 function ProfileLinkItems({ doc }: { doc: ResumeDoc }) {
@@ -197,7 +195,9 @@ function ResumeHeader({ doc, spec }: { doc: ResumeDoc; spec: TemplateSpec }) {
         <header
           style={{
             ...base,
-            background: spec.bannerColor ?? spec.accent,
+            background: spec.bannerGradient
+              ? `linear-gradient(135deg, ${spec.bannerGradient[0]}, ${spec.bannerGradient[1]})`
+              : (spec.bannerColor ?? spec.accent),
             color: "#ffffff",
             padding: "12mm 16mm 7mm",
           }}
@@ -216,6 +216,58 @@ function ResumeHeader({ doc, spec }: { doc: ResumeDoc; spec: TemplateSpec }) {
               fontSize: spec.baseSize - 0.5,
               marginTop: "2.5mm",
               opacity: 0.95,
+            }}
+          >
+            {contactEl}
+            {linksEl}
+          </div>
+        </header>
+      );
+
+    case "band":
+      return (
+        <header
+          style={{
+            ...base,
+            position: "relative",
+            overflow: "hidden",
+            background: spec.bannerColor ?? "#1e1b4b",
+            color: "#ffffff",
+            padding: "9mm 16mm 7mm",
+          }}
+        >
+          <span
+            aria-hidden
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: "3.5mm",
+              background: `linear-gradient(180deg, ${spec.accent}, ${spec.accent2 ?? spec.accent})`,
+            }}
+          />
+          <div style={{ fontSize: spec.nameSize, fontWeight: 700 }}>{nameEl}</div>
+          {headlineEl && (
+            <div
+              style={{
+                fontSize: spec.baseSize + 0.5,
+                color: spec.accent2 ?? "#22d3ee",
+                fontWeight: 600,
+                marginTop: "1.2mm",
+              }}
+            >
+              {headlineEl}
+            </div>
+          )}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "1mm 5mm",
+              fontSize: spec.baseSize - 0.5,
+              marginTop: "2.5mm",
+              opacity: 0.92,
             }}
           >
             {contactEl}
@@ -290,14 +342,68 @@ function ResumeHeader({ doc, spec }: { doc: ResumeDoc; spec: TemplateSpec }) {
 /* Section heading                                                     */
 /* ------------------------------------------------------------------ */
 
-function SectionHeading({ label, spec, editableTitlePath }: { label: string; spec: TemplateSpec; editableTitlePath?: string }) {
+function SectionHeading({
+  label,
+  spec,
+  index,
+  editableTitlePath,
+}: {
+  label: string;
+  spec: TemplateSpec;
+  index?: number;
+  editableTitlePath?: string;
+}) {
   const common: CSSProperties = {
     fontFamily: spec.fontHeading,
     margin: "0 0 2.4mm",
     breakAfter: "avoid",
   };
 
+  const numbered =
+    spec.headingStyle === "numbered" ? (
+      <span
+        aria-hidden
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          minWidth: "6.5mm",
+          height: "5.5mm",
+          padding: "0 1.4mm",
+          borderRadius: "1.2mm",
+          background: spec.accent2 && (index ?? 1) % 2 === 0 ? spec.accent2 : spec.accent,
+          color: "#ffffff",
+          fontSize: 10.5,
+          fontWeight: 800,
+          letterSpacing: "0.04em",
+        }}
+      >
+        {String(index ?? 1).padStart(2, "0")}
+      </span>
+    ) : null;
+
   if (editableTitlePath) {
+    if (numbered) {
+      return (
+        <h2
+          style={{
+            ...common,
+            display: "flex",
+            alignItems: "center",
+            gap: "2.5mm",
+            fontSize: 13,
+            fontWeight: 700,
+            textTransform: "uppercase",
+            letterSpacing: "0.1em",
+            color: spec.text,
+          }}
+        >
+          {numbered}
+          <EditableText path={editableTitlePath} value={label} ariaLabel="Section title" />
+          <span aria-hidden style={{ flex: 1, height: 1, background: "rgba(0,0,0,0.14)" }} />
+        </h2>
+      );
+    }
     return (
       <h2 style={{ ...common, fontSize: 14, fontWeight: 700, color: spec.accent }}>
         <EditableText path={editableTitlePath} value={label} ariaLabel="Section title" />
@@ -306,6 +412,43 @@ function SectionHeading({ label, spec, editableTitlePath }: { label: string; spe
   }
 
   switch (spec.headingStyle) {
+    case "numbered":
+      return (
+        <h2
+          style={{
+            ...common,
+            display: "flex",
+            alignItems: "center",
+            gap: "2.5mm",
+            fontSize: 13,
+            fontWeight: 700,
+            textTransform: "uppercase",
+            letterSpacing: "0.1em",
+            color: spec.text,
+          }}
+        >
+          {numbered}
+          {label}
+          <span aria-hidden style={{ flex: 1, height: 1, background: "rgba(0,0,0,0.14)" }} />
+        </h2>
+      );
+    case "leftbar":
+      return (
+        <h2
+          style={{
+            ...common,
+            borderLeft: `4px solid ${spec.accent}`,
+            paddingLeft: "3mm",
+            fontSize: 13.5,
+            fontWeight: 700,
+            textTransform: "uppercase",
+            letterSpacing: "0.06em",
+            color: spec.text,
+          }}
+        >
+          {label}
+        </h2>
+      );
     case "underline":
       return (
         <h2
@@ -470,6 +613,44 @@ function EducationBlock({ e, spec }: { e: EducationEntry; spec: TemplateSpec }) 
 }
 
 function SkillsBlock({ doc, spec }: { doc: ResumeDoc; spec: TemplateSpec }) {
+  if (spec.skillStyle === "cards") {
+    const groups = doc.skills.filter((g) => g.items.length || g.name);
+    return (
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "2.5mm" }}>
+        {groups.map((g, i) => (
+          <div
+            key={g.id}
+            style={{
+              background: spec.tint ?? `${spec.accent}12`,
+              border: `1px solid ${spec.accent}26`,
+              borderRadius: "2mm",
+              padding: "2.4mm 3mm",
+            }}
+          >
+            <div
+              style={{
+                fontWeight: 700,
+                fontSize: spec.baseSize - 0.5,
+                marginBottom: "1.2mm",
+                color: spec.accent2 && i % 2 === 1 ? spec.accent2 : spec.accent,
+              }}
+            >
+              <EditableText path={`skills:${g.id}:name`} value={g.name} placeholder="Group name" ariaLabel="Skill group name" />
+            </div>
+            <div style={{ lineHeight: 1.6 }}>
+              {g.items.map((item, j) => (
+                <span key={j}>
+                  <EditableText path={`skills:${g.id}:items#${j}`} value={item} ariaLabel="Skill" />
+                  {j < g.items.length - 1 ? <span style={{ opacity: 0.5 }}> · </span> : null}
+                </span>
+              ))}
+              <AddItemChip path={`skills:${g.id}:items`} />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div style={{ fontSize: spec.baseSize }}>
       {doc.skills
@@ -710,11 +891,13 @@ export function ResumeView({ doc, specId, className, style }: ResumeViewProps) {
 
   const isTwo = spec.layout === "twocol";
   const isBanner = spec.headerVariant === "banner";
-  const bleed = isTwo || isBanner;
+  const isBand = spec.headerVariant === "band";
+  const bleed = isTwo || isBanner || isBand;
 
   const sidebarSet = new Set(spec.sidebarKeys);
   const mainSections = isTwo ? allSections.filter((s) => !sidebarSet.has(s.key)) : allSections;
   const sideSections = isTwo ? allSections.filter((s) => sidebarSet.has(s.key)) : [];
+  const indexOf = (s: (typeof allSections)[number]) => allSections.indexOf(s) + 1;
 
   const rootStyle: CSSProperties = {
     fontFamily: spec.fontBody,
@@ -722,14 +905,30 @@ export function ResumeView({ doc, specId, className, style }: ResumeViewProps) {
     lineHeight: spec.lineHeight,
     color: spec.text,
     padding: bleed ? 0 : `${spec.marginMm}mm`,
+    ...(isTwo ? { display: "flex", flexDirection: "column" } : null),
     ...style,
   };
 
+  const heading = (s: (typeof allSections)[number]) => (
+    <SectionHeading
+      label={s.label}
+      spec={spec}
+      index={indexOf(s)}
+      editableTitlePath={s.custom ? `custom:${s.custom.id}:title` : undefined}
+    />
+  );
+
   const body = (
     <>
-      <ResumeHeader doc={doc} spec={spec} />
       {isTwo ? (
-        <div style={{ display: "flex", alignItems: "stretch", minHeight: "220mm" }}>
+        <div style={{ padding: "5mm 16mm 4mm" }}>
+          <ResumeHeader doc={doc} spec={spec} />
+        </div>
+      ) : (
+        <ResumeHeader doc={doc} spec={spec} />
+      )}
+      {isTwo ? (
+        <div style={{ display: "flex", flex: 1, alignItems: "stretch" }}>
           <aside
             style={{
               width: "34%",
@@ -740,7 +939,7 @@ export function ResumeView({ doc, specId, className, style }: ResumeViewProps) {
           >
             {sideSections.map((s) => (
               <section key={s.key} className="rb-section" style={{ marginTop: 0 }}>
-                <SectionHeading label={s.label} spec={spec} editableTitlePath={s.custom ? `custom:${s.custom.id}:title` : undefined} />
+                {heading(s)}
                 <SectionBody doc={doc} section={s} spec={spec} />
               </section>
             ))}
@@ -748,7 +947,7 @@ export function ResumeView({ doc, specId, className, style }: ResumeViewProps) {
           <main style={{ flex: 1, padding: "6mm 8mm 8mm", minWidth: 0 }}>
             {mainSections.map((s) => (
               <section key={s.key} className="rb-section">
-                <SectionHeading label={s.label} spec={spec} editableTitlePath={s.custom ? `custom:${s.custom.id}:title` : undefined} />
+                {heading(s)}
                 <SectionBody doc={doc} section={s} spec={spec} />
               </section>
             ))}
@@ -758,7 +957,7 @@ export function ResumeView({ doc, specId, className, style }: ResumeViewProps) {
         <div style={bleed ? { padding: isBanner ? "0 16mm 12mm" : "6mm 16mm 10mm" } : undefined}>
           {mainSections.map((s) => (
             <section key={s.key} className="rb-section">
-              <SectionHeading label={s.label} spec={spec} editableTitlePath={s.custom ? `custom:${s.custom.id}:title` : undefined} />
+              {heading(s)}
               <SectionBody doc={doc} section={s} spec={spec} />
             </section>
           ))}

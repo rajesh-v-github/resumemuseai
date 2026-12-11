@@ -233,8 +233,9 @@ function StudioInner() {
   };
 
   return (
-    <EditorProvider actions={actions}>
-      <div className="flex h-screen flex-col overflow-hidden bg-mist">
+    <>
+      <EditorProvider actions={actions}>
+        <div className="flex h-screen flex-col overflow-hidden bg-mist">
         {/* Toolbar */}
         <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-white px-3 sm:gap-3 sm:px-4">
           <Link href="/" aria-label="Back to home" title="Back to home" className="shrink-0">
@@ -513,10 +514,12 @@ function StudioInner() {
           }}
         />
 
-        {/* Print / PDF */}
-        <PrintPortal doc={doc} open={printOpen} onDone={() => setPrintOpen(false)} />
       </div>
-    </EditorProvider>
+      </EditorProvider>
+      {/* Print / PDF lives OUTSIDE EditorProvider so the printed copy renders
+          fully read-only (no "+ add" chips or edit affordances in exports). */}
+      <PrintPortal doc={doc} open={printOpen} onDone={() => setPrintOpen(false)} />
+    </>
   );
 }
 

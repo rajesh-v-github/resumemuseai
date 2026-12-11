@@ -16,27 +16,31 @@ export interface PlatformDef {
   /** Optional path hints (e.g. linkedin requires /in/). */
   pathHint?: RegExp;
   placeholder: string;
-  /** Letter shown in the badge icon (unless lucide icon key matches). */
+  /** Letter shown in the badge icon (unless a brand icon key matches). */
   glyph: string;
-  /** lucide-react icon name handled by the icon component. */
-  icon?: "github" | "linkedin" | "globe";
+  /** Brand icon key handled by PlatformIcon (BrandIcons.tsx), or "globe". */
+  icon?: string;
 }
 
 export const PLATFORMS: PlatformDef[] = [
   { key: "linkedin", label: "LinkedIn", hosts: ["linkedin.com", "www.linkedin.com"], pathHint: /\/in\//i, placeholder: "https://linkedin.com/in/your-name", glyph: "in", icon: "linkedin" },
   { key: "github", label: "GitHub", hosts: ["github.com", "www.github.com"], placeholder: "https://github.com/your-username", glyph: "GH", icon: "github" },
-  { key: "gitlab", label: "GitLab", hosts: ["gitlab.com", "www.gitlab.com"], placeholder: "https://gitlab.com/your-username", glyph: "GL" },
+  { key: "gitlab", label: "GitLab", hosts: ["gitlab.com", "www.gitlab.com"], placeholder: "https://gitlab.com/your-username", glyph: "GL", icon: "gitlab" },
   { key: "portfolio", label: "Portfolio", hosts: [], placeholder: "https://your-portfolio.com", glyph: "www", icon: "globe" },
   { key: "blog", label: "Blog", hosts: [], placeholder: "https://your-blog.com", glyph: "B" },
-  { key: "stackoverflow", label: "Stack Overflow", hosts: ["stackoverflow.com", "www.stackoverflow.com"], pathHint: /\/users\//i, placeholder: "https://stackoverflow.com/users/…", glyph: "SO" },
-  { key: "hackerrank", label: "HackerRank", hosts: ["hackerrank.com", "www.hackerrank.com"], placeholder: "https://hackerrank.com/your-username", glyph: "HR" },
-  { key: "leetcode", label: "LeetCode", hosts: ["leetcode.com", "www.leetcode.com"], placeholder: "https://leetcode.com/your-username", glyph: "LC" },
-  { key: "behance", label: "Behance", hosts: ["behance.net", "www.behance.net"], placeholder: "https://behance.net/your-username", glyph: "Be" },
-  { key: "dribbble", label: "Dribbble", hosts: ["dribbble.com", "www.dribbble.com"], placeholder: "https://dribbble.com/your-username", glyph: "Dr" },
-  { key: "medium", label: "Medium", hosts: ["medium.com", "www.medium.com"], placeholder: "https://medium.com/@your-username", glyph: "M" },
-  { key: "kaggle", label: "Kaggle", hosts: ["kaggle.com", "www.kaggle.com"], placeholder: "https://kaggle.com/your-username", glyph: "K" },
-  { key: "googlescholar", label: "Google Scholar", hosts: ["scholar.google.com", "scholar.google.co.in"], placeholder: "https://scholar.google.com/citations?user=…", glyph: "GS" },
-  { key: "orcid", label: "ORCID", hosts: ["orcid.org", "www.orcid.org"], placeholder: "https://orcid.org/0000-0000-0000-0000", glyph: "iD" },
+  { key: "stackoverflow", label: "Stack Overflow", hosts: ["stackoverflow.com", "www.stackoverflow.com"], pathHint: /\/users\//i, placeholder: "https://stackoverflow.com/users/…", glyph: "SO", icon: "stackoverflow" },
+  { key: "hackerrank", label: "HackerRank", hosts: ["hackerrank.com", "www.hackerrank.com"], placeholder: "https://hackerrank.com/your-username", glyph: "HR", icon: "hackerrank" },
+  { key: "leetcode", label: "LeetCode", hosts: ["leetcode.com", "www.leetcode.com"], placeholder: "https://leetcode.com/your-username", glyph: "LC", icon: "leetcode" },
+  { key: "behance", label: "Behance", hosts: ["behance.net", "www.behance.net"], placeholder: "https://behance.net/your-username", glyph: "Be", icon: "behance" },
+  { key: "dribbble", label: "Dribbble", hosts: ["dribbble.com", "www.dribbble.com"], placeholder: "https://dribbble.com/your-username", glyph: "Dr", icon: "dribbble" },
+  { key: "medium", label: "Medium", hosts: ["medium.com", "www.medium.com"], placeholder: "https://medium.com/@your-username", glyph: "M", icon: "medium" },
+  { key: "kaggle", label: "Kaggle", hosts: ["kaggle.com", "www.kaggle.com"], placeholder: "https://kaggle.com/your-username", glyph: "K", icon: "kaggle" },
+  { key: "googlescholar", label: "Google Scholar", hosts: ["scholar.google.com", "scholar.google.co.in"], placeholder: "https://scholar.google.com/citations?user=…", glyph: "GS", icon: "googlescholar" },
+  { key: "orcid", label: "ORCID", hosts: ["orcid.org", "www.orcid.org"], placeholder: "https://orcid.org/0000-0000-0000-0000", glyph: "iD", icon: "orcid" },
+  { key: "x", label: "X (Twitter)", hosts: ["x.com", "www.x.com", "twitter.com", "www.twitter.com"], placeholder: "https://x.com/your-handle", glyph: "X", icon: "x" },
+  { key: "facebook", label: "Facebook", hosts: ["facebook.com", "www.facebook.com", "fb.com", "www.fb.com"], placeholder: "https://facebook.com/your-profile", glyph: "f", icon: "facebook" },
+  { key: "instagram", label: "Instagram", hosts: ["instagram.com", "www.instagram.com"], placeholder: "https://instagram.com/your-handle", glyph: "Ig", icon: "instagram" },
+  { key: "youtube", label: "YouTube", hosts: ["youtube.com", "www.youtube.com", "youtu.be"], placeholder: "https://youtube.com/@your-channel", glyph: "YT", icon: "youtube" },
   { key: "website", label: "Website", hosts: [], placeholder: "https://your-website.com", glyph: "W", icon: "globe" },
 ];
 

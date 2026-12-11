@@ -61,13 +61,14 @@ export const linkSuggestionsResponseSchema = z.object({
 });
 export type LinkSuggestionsResponse = z.infer<typeof linkSuggestionsResponseSchema>;
 
-export type AiAction = "enhance" | "edit" | "tailor" | "linkSuggestions";
+export type AiAction = "enhance" | "edit" | "tailor" | "linkSuggestions" | "generate";
 
-export const AI_ACTIONS: AiAction[] = ["enhance", "edit", "tailor", "linkSuggestions"];
+export const AI_ACTIONS: AiAction[] = ["enhance", "edit", "tailor", "linkSuggestions", "generate"];
 
 export function responseSchemaFor(action: AiAction) {
   switch (action) {
     case "enhance":
+    case "generate":
       return enhanceResponseSchema;
     case "edit":
       return editResponseSchema;

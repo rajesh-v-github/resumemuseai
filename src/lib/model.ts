@@ -2,7 +2,7 @@
  * ResumeMuseAI — normalized resume data model.
  *
  * Single source of truth for: manual creation, document upload extraction,
- * AI edits, live preview, all 10 templates, PDF export and DOCX export.
+ * AI edits, live preview, all 21 templates, PDF export and DOCX export.
  * Plain serializable data only (safe for localStorage + structuredClone).
  */
 
@@ -16,7 +16,18 @@ export type TemplateId =
   | "academic"
   | "fresh"
   | "twocol"
-  | "ats";
+  | "ats"
+  | "vivid"
+  | "royal"
+  | "emerald"
+  | "crimson"
+  | "ocean"
+  | "sunset"
+  | "graphite"
+  | "goldline"
+  | "berry"
+  | "forest"
+  | "azure";
 
 /* ------------------------------------------------------------------ */
 /* Identifiers                                                         */
@@ -324,6 +335,17 @@ const TEMPLATE_IDS: TemplateId[] = [
   "fresh",
   "twocol",
   "ats",
+  "vivid",
+  "royal",
+  "emerald",
+  "crimson",
+  "ocean",
+  "sunset",
+  "graphite",
+  "goldline",
+  "berry",
+  "forest",
+  "azure",
 ];
 
 /** Field-level migration: never throws, never drops recognizable content. */

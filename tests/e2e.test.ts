@@ -10,6 +10,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { makeDocx } from "./helpers";
+import { TEMPLATES } from "@/components/templates/specs";
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 
@@ -40,14 +41,14 @@ afterAll(async () => {
 });
 
 describe("Landing page", () => {
-  it("renders hero, ten templates, CTAs and no page errors", async () => {
+  it("renders hero, all templates, CTAs and no page errors", async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     track(page);
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
 
     expect(await textOf(page.locator("h1"))).toContain("finds its muse");
     const thumbs = page.locator('[role="img"][aria-label*="template preview"]');
-    expect(await thumbs.count()).toBe(10);
+    expect(await thumbs.count()).toBe(TEMPLATES.length);
 
     await visible(page, page.getByRole("link", { name: /Upload existing resume/ }));
     await visible(page, page.getByRole("link", { name: /Create from scratch/ }));
@@ -97,7 +98,7 @@ describe("Create from scratch → Studio → export", () => {
     await page.getByPlaceholder("https://linkedin.com/in/your-name").blur();
 
     // Open studio
-    await page.getByRole("button", { name: /Open Studio/ }).first().click();
+    await page.getByRole("button", { name: /Continue to Studio/ }).first().click();
     await page.waitForURL(/\/editor/);
     await page.locator("[data-resume-root]").waitFor();
 
@@ -217,7 +218,7 @@ describe("Upload workflow", () => {
     expect(await page.getByPlaceholder("e.g. Alex Morgan").inputValue()).toBe("John Upload");
     expect(await page.getByPlaceholder("you@example.com").inputValue()).toBe("john@upload.test");
 
-    await page.getByRole("button", { name: /Open Studio/ }).first().click();
+    await page.getByRole("button", { name: /Continue to Studio/ }).first().click();
     await page.waitForURL(/\/editor/);
     const root = page.locator("[data-resume-root]");
     expect(await textOf(root.getByText("John Upload"))).toContain("John Upload");
@@ -254,7 +255,7 @@ describe("Mobile responsiveness", () => {
 
     await page.goto(BASE + "/create?mode=scratch");
     await page.getByRole("heading", { name: "Basic information" }).waitFor();
-    await page.getByRole("button", { name: /Open Studio/ }).first().click();
+    await page.getByRole("button", { name: /Continue to Studio/ }).first().click();
     await page.waitForURL(/\/editor/);
     await page.locator("[data-resume-root]").waitFor();
 

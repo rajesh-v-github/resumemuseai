@@ -11,10 +11,12 @@ import {
   ChevronUp,
   Eye,
   EyeOff,
+  Globe,
   Plus,
   Trash2,
   X,
 } from "lucide-react";
+import { PlatformIcon } from "@/components/BrandIcons";
 import {
   type CustomSectionKind,
   type ExperienceEntry,
@@ -36,6 +38,7 @@ import {
   suggestLinkPlatforms,
 } from "@/lib/profileLinks";
 import { Button, Field, Input, Select, Textarea, useToast } from "@/components/ui";
+import { AiAssist } from "@/components/ai/AiAssist";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -310,7 +313,19 @@ export function SummaryForm() {
   if (!doc) return null;
   const len = doc.summary.length;
   return (
-    <SectionShell focusKey="summary" title="Professional summary" desc="2–4 sentences: who you are, what you've done, where you're going.">
+    <SectionShell
+      focusKey="summary"
+      title="Professional summary"
+      desc="2–4 sentences: who you are, what you've done, where you're going."
+      right={
+        <AiAssist
+          action="generate"
+          target="summary"
+          label="Generate with AI"
+          sourceLabel="AI: Professional summary"
+        />
+      }
+    >
       <Textarea
         value={doc.summary}
         rows={7}
@@ -329,6 +344,13 @@ export function SummaryForm() {
 /* ------------------------------------------------------------------ */
 /* Profile links                                                       */
 /* ------------------------------------------------------------------ */
+
+/** Brand glyph for a platform key — globe for site-like links, mark or nothing otherwise. */
+function PlatformGlyph({ platform, size = 14 }: { platform: string; size?: number }) {
+  if (platform === "website" || platform === "portfolio" || platform === "blog")
+    return <Globe size={size} aria-hidden />;
+  return <PlatformIcon platform={platform} size={size} />;
+}
 
 export function ProfileLinksForm() {
   const { doc, update } = useDoc();
@@ -409,9 +431,14 @@ export function ProfileLinksForm() {
             <div className="grid gap-3 sm:grid-cols-[150px_1fr_auto]">
               <Field label="Platform">
                 {PLATFORMS.some((p) => p.key === l.platform) ? (
+                  <div className="relative">
+                    <span className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-brand-600">
+                      <PlatformGlyph platform={l.platform} size={14} />
+                    </span>
                   <Select
                     value={l.platform}
                     aria-label="Platform"
+                    className="pl-9"
                     onChange={(e) => {
                       const def = platformByKey(e.target.value);
                       setLink(l.id, { platform: e.target.value, label: def?.label ?? l.label });
@@ -426,6 +453,7 @@ export function ProfileLinksForm() {
                       <option value={l.platform}>{l.platform}</option>
                     )}
                   </Select>
+                  </div>
                 ) : (
                   <Input
                     value={l.label}
@@ -496,7 +524,10 @@ export function ProfileLinksForm() {
                 toast.push(`Added ${platformByKey(k)?.label ?? k} — paste your URL.`, "info");
               }}
             >
-              + {platformByKey(k)?.label ?? k}
+              <span className="inline-flex items-center gap-1.5">
+                <PlatformGlyph platform={k} size={12} />
+                + {platformByKey(k)?.label ?? k}
+              </span>
             </button>
           ))}
         </div>
@@ -544,9 +575,17 @@ export function ExperienceForm() {
       title="Work experience"
       desc="Most recent roles first. Focus on impact — numbers especially."
       right={
-        <Button size="sm" variant="secondary" onClick={add}>
-          <Plus size={14} /> Add role
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <AiAssist
+            action="enhance"
+            scope="experience"
+            label="Polish bullets with AI"
+            sourceLabel="AI: Experience bullets"
+          />
+          <Button size="sm" variant="secondary" onClick={add}>
+            <Plus size={14} /> Add role
+          </Button>
+        </div>
       }
     >
       {list.length === 0 && (
@@ -841,9 +880,17 @@ export function ProjectsForm() {
       title="Projects"
       desc="Showcase work that proves your skills — especially valuable early in your career."
       right={
-        <Button size="sm" variant="secondary" onClick={add}>
-          <Plus size={14} /> Add project
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <AiAssist
+            action="enhance"
+            scope="projects"
+            label="Polish descriptions with AI"
+            sourceLabel="AI: Project descriptions"
+          />
+          <Button size="sm" variant="secondary" onClick={add}>
+            <Plus size={14} /> Add project
+          </Button>
+        </div>
       }
     >
       {list.length === 0 && (
@@ -1015,18 +1062,26 @@ export function CustomSectionForm({ sectionId }: { sectionId: string }) {
       title={section.title}
       desc="Flexible items: title, subtitle, date, description and an optional link."
       right={
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={() =>
-            update((d) => {
-              const s = d.customSections.find((x) => x.id === sectionId);
-              if (s) s.items.push({ id: uid("itm_"), title: "", subtitle: "", date: "", description: "", url: "" });
-            })
-          }
-        >
-          <Plus size={14} /> Add item
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <AiAssist
+            action="enhance"
+            scope="custom"
+            label="Polish descriptions with AI"
+            sourceLabel="AI: Section descriptions"
+          />
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() =>
+              update((d) => {
+                const s = d.customSections.find((x) => x.id === sectionId);
+                if (s) s.items.push({ id: uid("itm_"), title: "", subtitle: "", date: "", description: "", url: "" });
+              })
+            }
+          >
+            <Plus size={14} /> Add item
+          </Button>
+        </div>
       }
     >
       <div className="mb-4 max-w-md">

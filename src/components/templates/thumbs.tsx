@@ -19,6 +19,23 @@ function textLines(x: number, y: number, widths: number[], fill: string, gap = 6
 }
 
 function sectionBar(x: number, y: number, w: number, color: string, style: string) {
+  if (style === "numbered") {
+    return (
+      <g key={`sb${y}`}>
+        <rect x={x} y={y - 3.2} width={7} height={7} rx={1.5} fill={color} />
+        <rect x={x + 11} y={y - 1.4} width={Math.min(w, 28)} height={3.6} rx={1} fill="#374151" />
+        <rect x={x + 44} y={y - 0.4} width={Math.max(w - 48, 8)} height={1} fill="#d1d5db" />
+      </g>
+    );
+  }
+  if (style === "leftbar") {
+    return (
+      <g key={`sb${y}`}>
+        <rect x={x} y={y - 3.6} width={2.6} height={8} rx={1} fill={color} />
+        <rect x={x + 7} y={y - 1.4} width={Math.min(w, 32)} height={3.6} rx={1} fill="#374151" />
+      </g>
+    );
+  }
   if (style === "boxed") {
     return (
       <g key={`sb${y}`}>
@@ -60,12 +77,38 @@ function sectionBar(x: number, y: number, w: number, color: string, style: strin
   );
 }
 
-function headerBlock(spec: ReturnType<typeof getSpec>, mode: "center" | "left" | "exec" | "banner" | "plain") {
+function headerBlock(
+  spec: ReturnType<typeof getSpec>,
+  mode: "center" | "left" | "exec" | "banner" | "plain" | "band"
+) {
   const accent = spec.accent;
-  if (mode === "banner") {
+  if (mode === "band") {
     return (
       <g>
-        <rect x="0" y="0" width={W} height="40" fill={spec.bannerColor ?? accent} />
+        <rect x="0" y="0" width={W} height="40" fill={spec.bannerColor ?? "#1e1b4b"} />
+        <rect x="0" y="0" width="4" height="40" fill={accent} />
+        <rect x="2" y="0" width="2" height="40" fill={spec.accent2 ?? accent} opacity="0.85" />
+        {line(14, 12, 52, 6.5, "#ffffff", 1.5)}
+        {line(14, 23, 70, 3.4, spec.accent2 ?? "#22d3ee", 1.2)}
+        {line(14, 31, 58, 2.6, "#ffffff", 1.2)}
+      </g>
+    );
+  }
+  if (mode === "banner") {
+    const fill = spec.bannerGradient
+      ? `url(#grad-${spec.id})`
+      : (spec.bannerColor ?? accent);
+    return (
+      <g>
+        {spec.bannerGradient && (
+          <defs>
+            <linearGradient id={`grad-${spec.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor={spec.bannerGradient[0]} />
+              <stop offset="100%" stopColor={spec.bannerGradient[1]} />
+            </linearGradient>
+          </defs>
+        )}
+        <rect x="0" y="0" width={W} height="40" fill={fill} />
         {line(14, 12, 52, 6.5, "#ffffff", 1.5)}
         {line(14, 23, 70, 3.4, "#ffffff", 1.2)}
         {line(14, 31, 44, 2.6, "#ffffff", 1.2)}
@@ -125,9 +168,11 @@ export function TemplateThumb({ id, className }: { id: TemplateId; className?: s
         ? "exec"
         : spec.headerVariant === "banner"
           ? "banner"
-          : spec.headerVariant === "plain"
-            ? "plain"
-            : "left";
+          : spec.headerVariant === "band"
+            ? "band"
+            : spec.headerVariant === "plain"
+              ? "plain"
+              : "left";
 
   const content: ReactNode[] = [];
 
@@ -174,7 +219,7 @@ export function TemplateThumb({ id, className }: { id: TemplateId; className?: s
         <rect x="0" y="0" width={W} height={H} rx="4" />
       </clipPath>
       <g clipPath={`url(#clip-${id})`}>
-        {headerBlock(spec, headerMode as "center" | "left" | "exec" | "banner" | "plain")}
+        {headerBlock(spec, headerMode as "center" | "left" | "exec" | "banner" | "plain" | "band")}
         {content}
       </g>
     </svg>

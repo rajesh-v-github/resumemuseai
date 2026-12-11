@@ -10,13 +10,23 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
+  Briefcase,
   CheckCircle2,
   AlertTriangle,
   FileUp,
   FileText,
+  FolderGit2,
+  GraduationCap,
+  Link2,
+  ListOrdered,
   Loader2,
   PencilLine,
   Sparkles,
+  StickyNote,
+  User,
+  Wrench,
+  type LucideIcon,
 } from "lucide-react";
 import { ClientGate } from "@/components/ClientGate";
 import { Logo } from "@/components/brand";
@@ -151,13 +161,6 @@ function CreateFlow() {
             <span className={cn(step === "form" && "text-brand-700")}>Details</span>
             <span>›</span>
             <span>Studio</span>
-          </div>
-          <div className="flex items-center gap-2">
-            {step === "form" && (
-              <Button size="sm" onClick={() => router.push("/editor")}>
-                Open Studio <ArrowRight size={14} />
-              </Button>
-            )}
           </div>
         </div>
       </header>
@@ -523,6 +526,7 @@ function ReviewStep({
 interface NavItem {
   key: string;
   label: string;
+  icon?: LucideIcon;
 }
 
 function FormStep({
@@ -539,20 +543,21 @@ function FormStep({
 
   const nav: NavItem[] = useMemo(() => {
     const base: NavItem[] = [
-      { key: "basics", label: "Basic info" },
-      { key: "summary", label: "Summary" },
-      { key: "profileLinks", label: "Profile links" },
-      { key: "experience", label: "Experience" },
-      { key: "education", label: "Education" },
-      { key: "skills", label: "Skills" },
-      { key: "projects", label: "Projects" },
-      { key: "certifications", label: "Certifications" },
+      { key: "basics", label: "Basic info", icon: User },
+      { key: "summary", label: "Summary", icon: FileText },
+      { key: "profileLinks", label: "Profile links", icon: Link2 },
+      { key: "experience", label: "Experience", icon: Briefcase },
+      { key: "education", label: "Education", icon: GraduationCap },
+      { key: "skills", label: "Skills", icon: Wrench },
+      { key: "projects", label: "Projects", icon: FolderGit2 },
+      { key: "certifications", label: "Certifications", icon: Award },
     ];
     const customs: NavItem[] = (doc?.customSections ?? []).map((s) => ({
       key: `custom:${s.id}`,
       label: s.title,
+      icon: StickyNote,
     }));
-    return [...base, ...customs, { key: "sections", label: "Sections & order" }];
+    return [...base, ...customs, { key: "sections", label: "Sections & order", icon: ListOrdered }];
   }, [doc]);
 
   // Keep active section valid.
@@ -578,12 +583,13 @@ function FormStep({
                 type="button"
                 onClick={() => onSectionChange(n.key)}
                 className={cn(
-                  "rounded-lg px-2.5 py-2 text-left text-[13.5px] font-medium transition-colors",
+                  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] font-medium transition-colors",
                   activeSection === n.key
                     ? "bg-brand-700 text-white"
                     : "text-slate-600 hover:bg-brand-50 hover:text-brand-800"
                 )}
               >
+                {n.icon && <n.icon size={14} className="shrink-0 opacity-75" aria-hidden />}
                 {n.label}
               </button>
             ))}
@@ -620,16 +626,6 @@ function FormStep({
           <div className="min-w-0">
             <p className="truncate font-semibold text-ink">{doc?.name ?? "Untitled resume"}</p>
             <p className="text-[13px] text-slate-500">Fill what applies — optional sections can stay empty.</p>
-          </div>
-          <div className="flex gap-2">
-            <Link href="/editor">
-              <Button variant="secondary" size="sm">
-                Preview in Studio
-              </Button>
-            </Link>
-            <Button size="sm" onClick={onOpenStudio}>
-              Open Studio <ArrowRight size={14} />
-            </Button>
           </div>
         </Card>
 

@@ -131,16 +131,19 @@ export interface ChatMessage {
   content: string;
 }
 
-export function buildEnhanceMessages(
-  slim: SlimResume,
-  scope: "summary" | "experience" | "all"
-): ChatMessage[] {
+export type EnhanceScope = "summary" | "experience" | "projects" | "custom" | "all";
+
+export function buildEnhanceMessages(slim: SlimResume, scope: EnhanceScope): ChatMessage[] {
   const focus =
     scope === "summary"
       ? "Rewrite ONLY the professional summary (path: summary) and the headline (path: basics.headline) if helpful."
       : scope === "experience"
         ? "Improve ONLY work experience content: responsibilities and achievements (path experience:<id>:responsibilities / achievements). Convert passive duties into crisp, achievement-oriented bullets using only the facts present."
-        : "Improve the summary, headline, experience bullets, project descriptions and contributions — wherever wording can be strengthened.";
+        : scope === "projects"
+          ? "Improve ONLY project descriptions and contributions (path projects:<id>:description / contributions). Use only technologies and facts present in the JSON."
+          : scope === "custom"
+            ? "Improve ONLY custom section item titles and descriptions (path custom:<sectionId>:item:<itemId>:title / description). Use only facts present in the JSON."
+            : "Improve the summary, headline, experience bullets, project descriptions and contributions — wherever wording can be strengthened.";
   return [
     { role: "system", content: SYSTEM_PROMPT },
     {
@@ -150,6 +153,40 @@ export function buildEnhanceMessages(
 ${PATH_GRAMMAR}
 
 Return JSON: {"changes": [...], "note": "optional one-line summary of what was improved"}.
+
+Resume JSON:
+${JSON.stringify(slim)}`,
+    },
+  ];
+}
+
+/**
+ * Generate a professional summary from scratch — anchored on the Basic Info
+ * Professional Headline and reinforced by the rest of the resume. Still bound
+ * by the absolute no-fabrication rule: if the resume is too thin to write a
+ * truthful summary, the model must return an empty changes array.
+ */
+export function buildGenerateMessages(slim: SlimResume, target: "summary"): ChatMessage[] {
+  const focus =
+    target === "summary"
+      ? `Compose a NEW professional summary (path: summary, kind: set_text) for this candidate.
+- Anchor it on the professional headline (basics.headline), then reinforce with experience, education, skills and projects that ARE present in the JSON.
+- 3-4 sentences, roughly 45-80 words, third person, ATS-friendly, no first person ("I"), no emoji.
+- Never invent employers, dates, titles, degrees, certifications, metrics, skills or achievements.
+- If the JSON is too thin for a truthful summary (no headline AND no experience AND no skills), return {"changes": [], "note": "<what is missing>"} instead of inventing content.`
+      : "Generate the requested field using only facts present in the resume JSON.";
+
+  return [
+    { role: "system", content: SYSTEM_PROMPT },
+    {
+      role: "user",
+      content: `Generate content for this resume.
+
+${focus}
+
+${PATH_GRAMMAR}
+
+Return JSON: {"changes": [{"path":"summary","kind":"set_text","label":"Generate professional summary","after":"<the new summary text>","rationale":"<one sentence>"}], "note": "optional one-liner"} — or {"changes": [], "note": "<why nothing could be generated>"}.
 
 Resume JSON:
 ${JSON.stringify(slim)}`,

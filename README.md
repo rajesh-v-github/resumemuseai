@@ -4,7 +4,7 @@
 
 A completely free, AI-powered resume maker that runs in your browser. No accounts, no email collection, no payments, no feature gates — ever. Your resume is stored **only on your device**, and every AI request is fully under your control: you see exactly what would change before anything is applied.
 
-**10 original ATS-aware templates · DOCX/ODT import · PDF & DOCX export · AI enhancement & job-description tailoring · quality analysis · multiple resume versions**
+**21 original ATS-aware templates · DOCX/ODT import · PDF & DOCX export · AI enhancement & job-description tailoring · quality analysis · multiple resume versions**
 
 **Live:** https://resumemuseai.vercel.app · **Repo:** https://github.com/rajesh-v-github/resumemuseai
 
@@ -58,9 +58,9 @@ Most resume builders lock basic features behind accounts and subscriptions, uplo
 
 ### Design studio
 - Side-by-side editing: change content in the form or **directly on the preview** (inline `contenteditable`, Enter to commit, Esc to revert).
-- **10 original templates**, one shared rendering engine, consistent print output:
+- **21 original templates**, one shared rendering engine, consistent print output:
 
-  `classic` · `modern` · `executive` · `corporate` · `technical` · `creative` · `academic` · `fresh` · `twocol` · `ats`
+  `classic` · `modern` · `executive` · `corporate` · `technical` · `creative` · `academic` · `fresh` · `twocol` · `ats` · `vivid` · `royal` · `emerald` · `crimson` · `ocean` · `sunset` · `graphite` · `goldline` · `berry` · `forest` · `azure`
 
 - Template switching with zero data loss, zoom control, and responsive layouts (desktop side-by-side, mobile drawer).
 - Live A4 preview that matches the exported PDF page-for-page (same render tree, print CSS).
@@ -68,6 +68,7 @@ Most resume builders lock basic features behind accounts and subscriptions, uplo
 ### AI assistance — honest by design
 Natural-language instruction box plus one-click actions:
 
+- **Generate with AI** — one-click professional summary generated from your headline and resume facts (form → Professional Summary).
 - **Enhance** — rewrites your summary/experience bullets for clarity and impact.
 - **Edit by instruction** — e.g. *"make the summary shorter and more technical"*.
 - **Tailor to a job description** — pastes a JD and aligns wording/keywords to it.
@@ -198,7 +199,7 @@ npm run build && npm run start &
 npm run test:e2e
 ```
 
-Covered journeys: landing page (10 templates, CTAs, zero page errors), privacy page, **scratch → form → studio → inline edit → undo → template switch → analysis → AI error handling → versions → DOCX download → persistence**, **DOCX upload → review → import → studio**, unsupported-file rejection, and a 390 px mobile pass (hamburger nav + studio drawer).
+Covered journeys: landing page (21 templates, CTAs, zero page errors), privacy page, **scratch → form → studio → inline edit → undo → template switch → analysis → AI error handling → versions → DOCX download → persistence**, **DOCX upload → review → import → studio**, unsupported-file rejection, and a 390 px mobile pass (hamburger nav + studio drawer).
 
 ---
 

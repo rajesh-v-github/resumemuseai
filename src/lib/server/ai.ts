@@ -6,8 +6,10 @@
 import {
   SYSTEM_PROMPT,
   type ChatMessage,
+  type EnhanceScope,
   buildEnhanceMessages,
   buildEditMessages,
+  buildGenerateMessages,
   buildLinkSuggestionMessages,
   buildTailorMessages,
 } from "@/lib/ai/prompts";
@@ -203,10 +205,11 @@ async function providerError(res: Response, provider: Provider): Promise<AiError
 /* ------------------------------------------------------------------ */
 
 export interface AiPayloadMap {
-  enhance: { resume: ResumeDoc; scope: "summary" | "experience" | "all" };
+  enhance: { resume: ResumeDoc; scope: EnhanceScope };
   edit: { resume: ResumeDoc; instruction: string };
   tailor: { resume: ResumeDoc; jobDescription: string };
   linkSuggestions: { resume: ResumeDoc; targetRole: string };
+  generate: { resume: ResumeDoc; target: "summary" };
 }
 
 export async function runAi<A extends AiAction>(
@@ -247,6 +250,12 @@ export async function runAi<A extends AiAction>(
       const role = String((payload as AiPayloadMap["linkSuggestions"]).targetRole ?? "").slice(0, 200);
       if (!role.trim()) throw new AiError(400, "BAD_REQUEST", "Target role is required.");
       messages = buildLinkSuggestionMessages(slim, role);
+      break;
+    }
+    case "generate": {
+      const target = (payload as AiPayloadMap["generate"]).target ?? "summary";
+      if (target !== "summary") throw new AiError(400, "BAD_REQUEST", "Unsupported generate target.");
+      messages = buildGenerateMessages(slim, "summary");
       break;
     }
     default:

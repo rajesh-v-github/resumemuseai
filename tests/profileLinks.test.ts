@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  PLATFORMS,
   detectPlatform,
   isDuplicateUrl,
   linkFromUrl,
@@ -77,6 +78,25 @@ describe("suggestLinkPlatforms", () => {
       for (const key of suggestLinkPlatforms(role)) {
         expect(key).not.toMatch(/https?:/);
       }
+    }
+  });
+});
+
+describe("social platform coverage", () => {
+  it("recognises the new social platforms from URLs", () => {
+    expect(detectPlatform("https://x.com/somehandle")).toBe("x");
+    expect(detectPlatform("https://twitter.com/somehandle")).toBe("x");
+    expect(detectPlatform("https://www.instagram.com/somehandle")).toBe("instagram");
+    expect(detectPlatform("https://facebook.com/some.profile")).toBe("facebook");
+    expect(detectPlatform("https://youtube.com/@somechannel")).toBe("youtube");
+    expect(detectPlatform("https://gitlab.com/someone")).toBe("gitlab");
+  });
+
+  it("gives every platform a glyph and (almost) every platform a brand icon key", () => {
+    expect(PLATFORMS.length).toBeGreaterThanOrEqual(19);
+    for (const p of PLATFORMS) {
+      expect(p.glyph.length).toBeGreaterThan(0);
+      expect(typeof p.icon === "string" || p.key === "blog").toBe(true);
     }
   });
 });

@@ -1,5 +1,5 @@
 /**
- * ResumeMuseAI template library —10 original designs built from common
+ * ResumeMuseAI template library —21 original designs built from common
  * professional resume conventions (not copied from any proprietary
  * template). Each spec drives: HTML preview, print/PDF output, DOCX export
  * and the gallery thumbnail, so preview == export by construction.
@@ -7,9 +7,16 @@
 
 import type { TemplateId } from "@/lib/model";
 
-export type HeadingStyle = "underline" | "bar" | "boxed" | "serif" | "plain";
-export type HeaderVariant = "centered" | "left" | "exec" | "banner" | "plain";
-export type SkillStyle = "tags" | "inline" | "columns";
+export type HeadingStyle =
+  | "underline"
+  | "bar"
+  | "boxed"
+  | "serif"
+  | "plain"
+  | "numbered"
+  | "leftbar";
+export type HeaderVariant = "centered" | "left" | "exec" | "banner" | "plain" | "band";
+export type SkillStyle = "tags" | "inline" | "columns" | "cards";
 
 export interface TemplateSpec {
   id: TemplateId;
@@ -19,6 +26,8 @@ export interface TemplateSpec {
   fontBody: string;
   fontHeading: string;
   accent: string;
+  /** Optional secondary accent (badges, gradients, alternating card titles). */
+  accent2?: string;
   text: string;
   muted: string;
   headingStyle: HeadingStyle;
@@ -31,12 +40,16 @@ export interface TemplateSpec {
   baseSize: number; // px
   lineHeight: number;
   bannerColor?: string;
+  /** Two-stop gradient for banner headers. */
+  bannerGradient?: [string, string];
   tint?: string;
 }
 
 const SERIF = "Georgia, 'Times New Roman', Times, serif";
 const SANS = "Arial, Helvetica, sans-serif";
 const MONO = "'Courier New', Courier, monospace";
+const SYSTEM = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif";
+void MONO;
 
 export const TEMPLATES: TemplateSpec[] = [
   {
@@ -242,6 +255,241 @@ export const TEMPLATES: TemplateSpec[] = [
     nameSize: 24,
     baseSize: 12,
     lineHeight: 1.4,
+  },
+  {
+    id: "vivid",
+    name: "Vivid Band",
+    description: "Dark indigo header band with numbered sections and tinted skill cards — bold, modern, memorable.",
+    ats: { rating: "Moderate", note: "Decorative band and badges; body text stays linear and single-column." },
+    fontBody: SYSTEM,
+    fontHeading: SYSTEM,
+    accent: "#7c3aed",
+    accent2: "#0891b2",
+    text: "#111827",
+    muted: "#6b7280",
+    headingStyle: "numbered",
+    headerVariant: "band",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "cards",
+    marginMm: 0,
+    nameSize: 30,
+    baseSize: 12,
+    lineHeight: 1.5,
+    bannerColor: "#1e1b4b",
+    tint: "#f5f3ff",
+  },
+  {
+    id: "royal",
+    name: "Royal Gradient",
+    description: "Violet gradient banner with boxed section chips — confident and polished.",
+    ats: { rating: "Moderate", note: "Gradient banner reads as a graphic to some parsers; content remains single-column." },
+    fontBody: SANS,
+    fontHeading: SANS,
+    accent: "#6d28d9",
+    text: "#1f2937",
+    muted: "#6b7280",
+    headingStyle: "boxed",
+    headerVariant: "banner",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "tags",
+    marginMm: 0,
+    nameSize: 30,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+    bannerGradient: ["#4c1d95", "#7c3aed"],
+    tint: "#f5f3ff",
+  },
+  {
+    id: "emerald",
+    name: "Emerald Edge",
+    description: "Crisp emerald accents with left-bar headings — fresh corporate energy.",
+    ats: { rating: "Good", note: "Single column, standard headings; colour used only on accents." },
+    fontBody: SYSTEM,
+    fontHeading: SYSTEM,
+    accent: "#047857",
+    text: "#0f172a",
+    muted: "#475569",
+    headingStyle: "leftbar",
+    headerVariant: "left",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "tags",
+    marginMm: 15,
+    nameSize: 28,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+    tint: "#ecfdf5",
+  },
+  {
+    id: "crimson",
+    name: "Crimson Executive",
+    description: "Serif authority framed by crimson rules — leadership and legal roles.",
+    ats: { rating: "Good", note: "Single column, conventional structure with stylised headings." },
+    fontBody: SERIF,
+    fontHeading: SERIF,
+    accent: "#b91c1c",
+    text: "#111827",
+    muted: "#4b5563",
+    headingStyle: "serif",
+    headerVariant: "exec",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "inline",
+    marginMm: 16,
+    nameSize: 27,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+  },
+  {
+    id: "ocean",
+    name: "Ocean Gradient",
+    description: "Teal-to-blue gradient banner with bar headings — calm, technical, trustworthy.",
+    ats: { rating: "Moderate", note: "Gradient banner may parse as a graphic; body stays single-column text." },
+    fontBody: SANS,
+    fontHeading: SANS,
+    accent: "#0e7490",
+    text: "#0f172a",
+    muted: "#475569",
+    headingStyle: "bar",
+    headerVariant: "banner",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "tags",
+    marginMm: 0,
+    nameSize: 30,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+    bannerGradient: ["#0e7490", "#0369a1"],
+    tint: "#ecfeff",
+  },
+  {
+    id: "sunset",
+    name: "Sunset Highlight",
+    description: "Warm orange boxed headings on a centred layout — approachable and upbeat.",
+    ats: { rating: "Good", note: "Single column, centred header, standard section names." },
+    fontBody: SANS,
+    fontHeading: SANS,
+    accent: "#ea580c",
+    text: "#111827",
+    muted: "#6b7280",
+    headingStyle: "boxed",
+    headerVariant: "centered",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "tags",
+    marginMm: 15,
+    nameSize: 28,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+    tint: "#fff7ed",
+  },
+  {
+    id: "graphite",
+    name: "Graphite Pro",
+    description: "Industrial slate with amber left-bar headings and grouped skill columns.",
+    ats: { rating: "Good", note: "Single column, monospace skill lists read cleanly by parsers." },
+    fontBody: SYSTEM,
+    fontHeading: SYSTEM,
+    accent: "#f59e0b",
+    text: "#111827",
+    muted: "#6b7280",
+    headingStyle: "leftbar",
+    headerVariant: "left",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "columns",
+    marginMm: 15,
+    nameSize: 28,
+    baseSize: 12,
+    lineHeight: 1.45,
+    tint: "#111827",
+  },
+  {
+    id: "goldline",
+    name: "Gold Luxe",
+    description: "Black-and-gold serif formality for finance, law and executive suites.",
+    ats: { rating: "Good", note: "Single column; decorative rules sit outside the text flow." },
+    fontBody: SERIF,
+    fontHeading: SERIF,
+    accent: "#a16207",
+    text: "#1c1917",
+    muted: "#57534e",
+    headingStyle: "serif",
+    headerVariant: "exec",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "inline",
+    marginMm: 17,
+    nameSize: 28,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+  },
+  {
+    id: "berry",
+    name: "Berry Pop",
+    description: "Magenta gradient banner with confident bar headings — marketing and media.",
+    ats: { rating: "Moderate", note: "Gradient banner may parse as a graphic; content stays single-column." },
+    fontBody: SANS,
+    fontHeading: SANS,
+    accent: "#be185d",
+    text: "#1f2937",
+    muted: "#6b7280",
+    headingStyle: "bar",
+    headerVariant: "banner",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "tags",
+    marginMm: 0,
+    nameSize: 30,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+    bannerGradient: ["#9d174d", "#be185d"],
+    tint: "#fdf2f8",
+  },
+  {
+    id: "forest",
+    name: "Forest Serif",
+    description: "Deep green serif with underline headings — grounded, scholarly, calm.",
+    ats: { rating: "Good", note: "Single column, serif body, conventional section flow." },
+    fontBody: SERIF,
+    fontHeading: SERIF,
+    accent: "#166534",
+    text: "#111827",
+    muted: "#4b5563",
+    headingStyle: "underline",
+    headerVariant: "centered",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "inline",
+    marginMm: 16,
+    nameSize: 26,
+    baseSize: 12.5,
+    lineHeight: 1.5,
+    tint: "#f0fdf4",
+  },
+  {
+    id: "azure",
+    name: "Azure Numbered",
+    description: "Sky-blue numbered headings with indigo badges — structured and energetic.",
+    ats: { rating: "Good", note: "Single column; numbered badges are decorative, headings stay textual." },
+    fontBody: SANS,
+    fontHeading: SANS,
+    accent: "#0284c7",
+    accent2: "#6366f1",
+    text: "#0f172a",
+    muted: "#475569",
+    headingStyle: "numbered",
+    headerVariant: "left",
+    layout: "single",
+    sidebarKeys: [],
+    skillStyle: "tags",
+    marginMm: 14,
+    nameSize: 28,
+    baseSize: 12,
+    lineHeight: 1.45,
+    tint: "#f0f9ff",
   },
 ];
 

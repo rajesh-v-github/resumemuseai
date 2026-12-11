@@ -143,7 +143,7 @@ export function Hero() {
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-medium text-slate-500">
             <li className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-emerald-600" /> Privacy-first processing</li>
             <li className="flex items-center gap-1.5"><Download size={14} className="text-emerald-600" /> PDF & DOCX export</li>
-            <li className="flex items-center gap-1.5"><Layers size={14} className="text-emerald-600" /> 10 professional templates</li>
+            <li className="flex items-center gap-1.5"><Layers size={14} className="text-emerald-600" /> 21 professional templates</li>
           </ul>
         </div>
 
@@ -194,7 +194,7 @@ export function TemplateShowcase() {
         <div className="mx-auto max-w-2xl text-center">
           <Badge tone="brand">Template library</Badge>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink">
-            Ten original, professionally designed templates
+            Twenty-one original, professionally designed templates
           </h2>
           <p className="mt-3 text-slate-600">
             Every template renders the same resume data — switch any time without losing a single
@@ -326,7 +326,7 @@ export function HowItWorks() {
   const steps = [
     { n: "1", t: "Bring your resume", d: "Upload a DOCX/ODT or start from scratch with the guided form." },
     { n: "2", t: "Review the extraction", d: "Confirm sections, profile links and anything we flagged — you stay in control." },
-    { n: "3", t: "Enhance & design", d: "Apply AI suggestions, pick one of ten templates, tailor to a job post." },
+    { n: "3", t: "Enhance & design", d: "Apply AI suggestions, pick from 21 templates, tailor to a job post." },
     { n: "4", t: "Download", d: "Export a crisp PDF or editable DOCX that matches the preview exactly." },
   ];
   return (
