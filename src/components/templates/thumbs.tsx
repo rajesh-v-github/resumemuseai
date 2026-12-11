@@ -21,7 +21,7 @@ function textLines(x: number, y: number, widths: number[], fill: string, gap = 6
 function sectionBar(x: number, y: number, w: number, color: string, style: string) {
   if (style === "numbered") {
     return (
-      <g key={`sb${y}`}>
+      <g key={`sb${x}-${y}`}>
         <rect x={x} y={y - 3.2} width={7} height={7} rx={1.5} fill={color} />
         <rect x={x + 11} y={y - 1.4} width={Math.min(w, 28)} height={3.6} rx={1} fill="#374151" />
         <rect x={x + 44} y={y - 0.4} width={Math.max(w - 48, 8)} height={1} fill="#d1d5db" />
@@ -30,7 +30,7 @@ function sectionBar(x: number, y: number, w: number, color: string, style: strin
   }
   if (style === "leftbar") {
     return (
-      <g key={`sb${y}`}>
+      <g key={`sb${x}-${y}`}>
         <rect x={x} y={y - 3.6} width={2.6} height={8} rx={1} fill={color} />
         <rect x={x + 7} y={y - 1.4} width={Math.min(w, 32)} height={3.6} rx={1} fill="#374151" />
       </g>
@@ -38,7 +38,7 @@ function sectionBar(x: number, y: number, w: number, color: string, style: strin
   }
   if (style === "boxed") {
     return (
-      <g key={`sb${y}`}>
+      <g key={`sb${x}-${y}`}>
         <rect x={x} y={y - 3} width={Math.min(w, 34)} height={7} rx={1.5} fill={color} opacity={0.18} />
         <rect x={x + 3} y={y - 1.4} width={Math.min(w, 24)} height={3.4} rx={1} fill={color} />
       </g>
@@ -46,7 +46,7 @@ function sectionBar(x: number, y: number, w: number, color: string, style: strin
   }
   if (style === "bar") {
     return (
-      <g key={`sb${y}`}>
+      <g key={`sb${x}-${y}`}>
         <rect x={x} y={y - 2.6} width={5} height={6.4} rx={1} fill={color} />
         <rect x={x + 8} y={y - 1.4} width={Math.min(w, 30)} height={3.6} rx={1} fill="#374151" />
       </g>
@@ -54,7 +54,7 @@ function sectionBar(x: number, y: number, w: number, color: string, style: strin
   }
   if (style === "serif") {
     return (
-      <g key={`sb${y}`}>
+      <g key={`sb${x}-${y}`}>
         <rect x={x} y={y - 1.6} width={Math.min(w, 32)} height={3.4} rx={1} fill={color} />
         <rect x={x} y={y + 4.4} width={w} height={0.9} fill="#d1d5db" />
       </g>
@@ -62,7 +62,7 @@ function sectionBar(x: number, y: number, w: number, color: string, style: strin
   }
   if (style === "plain") {
     return (
-      <g key={`sb${y}`}>
+      <g key={`sb${x}-${y}`}>
         <rect x={x} y={y - 1.6} width={Math.min(w, 30)} height={3.4} rx={0} fill="#111111" />
         <rect x={x} y={y + 4.4} width={w} height={0.7} fill="#111111" />
       </g>
@@ -70,7 +70,7 @@ function sectionBar(x: number, y: number, w: number, color: string, style: strin
   }
   // underline
   return (
-    <g key={`sb${y}`}>
+    <g key={`sb${x}-${y}`}>
       <rect x={x} y={y - 1.6} width={Math.min(w, 30)} height={3.4} rx={1} fill={color} />
       <rect x={x} y={y + 4.4} width={w} height={1} fill={color} opacity={0.7} />
     </g>
