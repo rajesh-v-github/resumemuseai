@@ -70,13 +70,13 @@ describe("one-time show flag", () => {
     delete (globalThis as unknown as { window?: unknown }).window;
   });
 
-  it("shows on first visit, never again after dismiss or submit", () => {
+  it("shows on export after first visit and dismissal, never after submit", () => {
     expect(shouldShowFeedback()).toBe(false); // no window in node env
     (globalThis as unknown as { window: unknown }).window = fakeWindow;
     expect(shouldShowFeedback()).toBe(true);
     rememberFeedback("dismissed");
     expect(store.get(FEEDBACK_STORAGE_KEY)).toBe("dismissed");
-    expect(shouldShowFeedback()).toBe(false);
+    expect(shouldShowFeedback()).toBe(true); // dismissal must not suppress
     rememberFeedback("submitted");
     expect(shouldShowFeedback()).toBe(false);
   });

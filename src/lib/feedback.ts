@@ -4,8 +4,8 @@
  * Email delivery lives in feedbackEmail.ts (server-side only).
  */
 
-/** localStorage flag: shown once per browser, ever. */
-export const FEEDBACK_STORAGE_KEY = "resumemuseai:feedback:v1";
+/** localStorage flag: v2 ignores state left behind by the old mailto flow. */
+export const FEEDBACK_STORAGE_KEY = "resumemuseai:feedback:v2";
 
 export interface FeedbackRating {
   id: string;
@@ -24,13 +24,17 @@ export const FEEDBACK_RATINGS: FeedbackRating[] = [
 
 export type FeedbackFlag = "dismissed" | "submitted";
 
-/** True when the modal has never been dismissed or submitted in this browser. */
+/**
+ * True when the export trigger should open the form. Every export offers it
+ * — except after a successful submit (feedback already given). Dismissing
+ * does not suppress future exports; only submitting does.
+ */
 export function shouldShowFeedback(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return window.localStorage.getItem(FEEDBACK_STORAGE_KEY) === null;
+    return window.localStorage.getItem(FEEDBACK_STORAGE_KEY) !== "submitted";
   } catch {
-    return false; // storage blocked → don't nag
+    return true; // storage blocked → still offer the form
   }
 }
 
