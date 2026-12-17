@@ -745,7 +745,14 @@ export function VersionsPanel() {
 /* Export panel                                                        */
 /* ------------------------------------------------------------------ */
 
-export function ExportPanel({ onDownloadPdf }: { onDownloadPdf: () => void }) {
+export function ExportPanel({
+  onDownloadPdf,
+  onExported,
+}: {
+  onDownloadPdf: () => void;
+  /** Fires after a successful DOCX download (feedback prompt hook). */
+  onExported?: () => void;
+}) {
   const doc = useActiveDoc();
   const toast = useToast();
   const [pageSize, setPageSize] = useState<"a4" | "letter">("a4");
@@ -760,6 +767,7 @@ export function ExportPanel({ onDownloadPdf }: { onDownloadPdf: () => void }) {
       const { downloadDocx } = await import("@/lib/export/docx");
       await downloadDocx(doc, { pageSize });
       toast.push("DOCX downloaded.", "success");
+      onExported?.();
     } catch {
       toast.push("DOCX export failed — please retry.", "error");
     } finally {

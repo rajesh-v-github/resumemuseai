@@ -32,6 +32,8 @@ import { Badge, Button, Spinner, useToast } from "@/components/ui";
 import { ResumeView } from "@/components/templates/ResumeView";
 import { EditorProvider, type EditorActions } from "@/components/templates/EditableText";
 import { PrintPortal } from "@/components/export/PrintPortal";
+import { FeedbackModal } from "@/components/feedback/FeedbackModal";
+import { shouldShowFeedback } from "@/lib/feedback";
 import {
   AiDiffModal,
   AiPanel,
@@ -79,6 +81,12 @@ function StudioInner() {
   const [sheetH, setSheetH] = useState(A4_PX_H);
   const [page, setPage] = useState(1);
   const [printOpen, setPrintOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  // Offer the feedback form after the first export of this browser — unless
+  // it was already dismissed or submitted (one-time prompt, never a nag).
+  const maybeOpenFeedback = () => {
+    if (shouldShowFeedback()) setFeedbackOpen(true);
+  };
   const [pending, setPending] = useState<{ changes: AiChange[]; label: string } | null>(null);
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -228,7 +236,12 @@ function StudioInner() {
       case "versions":
         return <VersionsPanel />;
       case "export":
-        return <ExportPanel onDownloadPdf={() => setPrintOpen(true)} />;
+        return (
+          <ExportPanel
+            onDownloadPdf={() => setPrintOpen(true)}
+            onExported={maybeOpenFeedback}
+          />
+        );
     }
   };
 
@@ -518,7 +531,24 @@ function StudioInner() {
       </EditorProvider>
       {/* Print / PDF lives OUTSIDE EditorProvider so the printed copy renders
           fully read-only (no "+ add" chips or edit affordances in exports). */}
-      <PrintPortal doc={doc} open={printOpen} onDone={() => setPrintOpen(false)} />
+      <PrintPortal
+        doc={doc}
+        open={printOpen}
+        onDone={() => {
+          setPrintOpen(false);
+          maybeOpenFeedback();
+        }}
+      />
+      {/* Post-export feedback: First/Last name, location, emoji rating,
+          comment → pre-addressed email drafted in the visitor's mail app. */}
+      <FeedbackModal
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        context={{
+          template: doc.template,
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        }}
+      />
     </>
   );
 }

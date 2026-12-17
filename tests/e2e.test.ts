@@ -59,6 +59,15 @@ describe("Landing page", () => {
     expect(await textOf(page.getByText("Your resume stays yours"))).toContain("Your resume stays yours");
     expect(await page.getByText(/uploads never hit a server/).count()).toBe(1);
 
+    // Footer entry point opens the feedback form (name/location/emoji/comment)
+    await page.getByRole("button", { name: "Send feedback" }).click();
+    await visible(page, page.getByRole("dialog"));
+    expect(await page.getByLabel("First name").count()).toBe(1);
+    expect(await page.getByLabel("Last name").count()).toBe(1);
+    expect(await page.getByLabel("Location").count()).toBe(1);
+    expect(await page.getByRole("radiogroup", { name: "Experience rating" }).count()).toBe(1);
+    await page.getByRole("button", { name: "Close feedback form" }).click();
+
     expect(pageErrors).toEqual([]);
     await page.close();
   });
@@ -171,6 +180,17 @@ describe("Create from scratch → Studio → export", () => {
     await page.getByRole("button", { name: /Download DOCX/ }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/\.docx$/);
+
+    // First export prompts for feedback: emoji rating + name + location + comment
+    await visible(page, page.getByRole("dialog"));
+    await page.getByRole("radio", { name: "Great" }).click();
+    await page.getByLabel("First name").fill("Jane");
+    await page.getByLabel("Last name").fill("E2E");
+    await page.getByLabel("Location").fill("Berlin, Germany");
+    await page.getByLabel(/Comments/).fill("Smooth export experience.");
+    await page.getByRole("button", { name: "Submit feedback" }).click();
+    await visible(page, page.getByText("Your feedback is ready to send."));
+    await page.getByRole("button", { name: "Done" }).click();
 
     // Session persists across reload
     await page.reload();

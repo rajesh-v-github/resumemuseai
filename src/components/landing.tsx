@@ -26,6 +26,7 @@ import { TemplateThumb } from "@/components/templates/thumbs";
 import { ResumeView } from "@/components/templates/ResumeView";
 import { TEMPLATES } from "@/components/templates/specs";
 import { createDemoDoc } from "@/lib/demo";
+import { FeedbackModal } from "@/components/feedback/FeedbackModal";
 import { useResumeStore } from "@/lib/store";
 
 const demoDoc = createDemoDoc();
@@ -399,6 +400,7 @@ export function PrivacyStrip() {
 /* ------------------------------------------------------------------ */
 
 export function LandingFooter() {
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   return (
     <footer className="border-t border-line bg-slate-950 text-slate-400">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -429,6 +431,15 @@ export function LandingFooter() {
             <p className="text-[12.5px] font-semibold uppercase tracking-wider text-slate-500">Trust</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link className="hover:text-white" href="/privacy">Privacy & data</Link></li>
+              <li>
+                <button
+                  type="button"
+                  className="transition-colors hover:text-white"
+                  onClick={() => setFeedbackOpen(true)}
+                >
+                  Send feedback
+                </button>
+              </li>
               <li><span className="text-slate-500">MIT licensed</span></li>
             </ul>
           </div>
@@ -440,6 +451,14 @@ export function LandingFooter() {
           </p>
         </div>
       </div>
+      <FeedbackModal
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        context={{
+          template: "landing",
+          pageUrl: typeof window !== "undefined" ? window.location.href : "https://resumemuseai.vercel.app/",
+        }}
+      />
     </footer>
   );
 }
