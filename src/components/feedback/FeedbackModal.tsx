@@ -7,13 +7,11 @@
  */
 
 import { useState } from "react";
-import { X, Send, Mail, CheckCircle2 } from "lucide-react";
+import { X, Send, CheckCircle2 } from "lucide-react";
 import { Button, Input, Textarea } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import {
-  FEEDBACK_EMAIL,
   FEEDBACK_RATINGS,
-  buildFeedbackMailto,
   rememberFeedback,
   validateFeedback,
   type FeedbackForm,
@@ -41,6 +39,8 @@ export function FeedbackModal({
     ok: false,
     errors: {},
   });
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
   if (!open) return null;
@@ -50,25 +50,36 @@ export function FeedbackModal({
     setValidation((v) => ({ ...v, errors: { ...v.errors, ...Object.fromEntries(Object.keys(patch).map((k) => [k, undefined])) } }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const v = validateFeedback(form);
     setValidation(v);
     if (!v.ok) return;
 
-    const mailto = buildFeedbackMailto(form, {
-      template: context.template || "—",
-      pageUrl: context.pageUrl,
-      now: new Date().toISOString(),
-    });
-    rememberFeedback("submitted");
-    setSent(true);
-    // Draft the email in the visitor's own mail app; the UI already shows
-    // the confirmation, so a blocked external protocol never strands them.
+    setSending(true);
+    setSendError(null);
     try {
-      window.location.href = mailto;
+      // Server-side send via Resend — the key never reaches the browser.
+      const res = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          template: context.template || "",
+          pageUrl: context.pageUrl,
+        }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        setSendError(data?.error || "Couldn't send your feedback. Please try again.");
+        return;
+      }
+      rememberFeedback("submitted");
+      setSent(true);
     } catch {
-      /* fall through to the visible fallback address */
+      setSendError("Couldn't reach us — check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -108,22 +119,11 @@ export function FeedbackModal({
           <div className="py-4">
             <div className="mb-3 flex items-center gap-2 text-emerald-700">
               <CheckCircle2 size={20} />
-              <p className="font-semibold">Your feedback is ready to send.</p>
+              <p className="font-semibold">Your feedback is on its way.</p>
             </div>
             <p className="text-sm text-slate-600">
-              We opened a pre-filled email in your mail app — press{" "}
-              <strong>Send</strong> and it lands straight in our inbox. Nothing
-              was stored on our servers.
-            </p>
-            <p className="mt-3 flex items-center gap-2 break-all rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
-              <Mail size={15} className="shrink-0 text-slate-400" />
-              No mail app opened? Email us at{" "}
-              <a
-                className="font-medium text-brand-700 underline underline-offset-2"
-                href={`mailto:${FEEDBACK_EMAIL}`}
-              >
-                {FEEDBACK_EMAIL}
-              </a>
+              Sent straight to our team — we read every note. Thanks for helping
+              us improve ResumeMuseAI.
             </p>
             <Button className="mt-4 w-full" onClick={close}>
               Done
@@ -132,8 +132,8 @@ export function FeedbackModal({
         ) : (
           <form onSubmit={handleSubmit} noValidate>
             <p className="mb-4 text-sm text-slate-600">
-              One quick question after your export — your email app will open
-              with everything filled in.
+              One quick question after your export — it goes straight to our
+              team.
             </p>
 
             {/* Emoji rating */}
@@ -225,11 +225,19 @@ export function FeedbackModal({
               />
             </div>
 
-            <Button type="submit" className="w-full">
-              <Send size={16} /> Submit feedback
+            {sendError && (
+              <p
+                role="alert"
+                className="mb-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+              >
+                {sendError}
+              </p>
+            )}
+            <Button type="submit" className="w-full" disabled={sending}>
+              <Send size={16} /> {sending ? "Sending…" : "Submit feedback"}
             </Button>
             <p className="mt-2 text-center text-xs text-slate-400">
-              Sent via your own email app — we never store your details.
+              Sent securely to our team — we never store your details.
             </p>
           </form>
         )}

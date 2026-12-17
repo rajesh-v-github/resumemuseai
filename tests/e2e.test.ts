@@ -183,14 +183,25 @@ describe("Create from scratch → Studio → export", () => {
 
     // First export prompts for feedback: emoji rating + name + location + comment
     await visible(page, page.getByRole("dialog"));
+    const feedbackConfigured = await (
+      await page.request.get(`${BASE}/api/feedback`)
+    ).json();
     await page.getByRole("radio", { name: "Great" }).click();
     await page.getByLabel("First name").fill("Jane");
     await page.getByLabel("Last name").fill("E2E");
     await page.getByLabel("Location").fill("Berlin, Germany");
     await page.getByLabel(/Comments/).fill("Smooth export experience.");
     await page.getByRole("button", { name: "Submit feedback" }).click();
-    await visible(page, page.getByText("Your feedback is ready to send."));
-    await page.getByRole("button", { name: "Done" }).click();
+    if (feedbackConfigured?.configured) {
+      await visible(page, page.getByText("Your feedback is on its way."));
+      await page.getByRole("button", { name: "Done" }).click();
+    } else {
+      // No RESEND_API_KEY on this server: the form must fail gracefully
+      // and keep the visitor's input for a retry.
+      await visible(page, page.getByText(/not available right now/i));
+      expect(await page.getByLabel("First name").inputValue()).toBe("Jane");
+      await page.getByRole("button", { name: "Close feedback form" }).click();
+    }
 
     // Session persists across reload
     await page.reload();
